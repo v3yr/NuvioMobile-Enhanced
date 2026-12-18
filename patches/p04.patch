@@ -2,51 +2,18 @@ diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/Play
 index c9ea1d5..378358f 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsRepository.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsRepository.kt
-@@ -155,6 +155,7 @@ data class PlayerSettingsUiState(
-     val iosTargetColorspaceHintEnabled: Boolean = true,
-     val iosHdrComputePeakEnabled: Boolean = true,
-     val iosDebandEnabled: Boolean = false,
+@@ -157,0 +158 @@ data class PlayerSettingsUiState(
 +    val iosSsimSuperResEnabled: Boolean = false,
-     val iosInterpolationEnabled: Boolean = false,
-     val iosInterpolationAllMedia: Boolean = true,
-     val iosBrightness: Int = 0,
-@@ -306,6 +307,7 @@ object PlayerSettingsRepository {
-     private var iosTargetColorspaceHintEnabled = true
-     private var iosHdrComputePeakEnabled = true
-     private var iosDebandEnabled = false
+@@ -308,0 +310 @@ object PlayerSettingsRepository {
 +    private var iosSsimSuperResEnabled = false
-     private var iosInterpolationEnabled = false
-     private var iosInterpolationAllMedia = true
-     private var iosBrightness = 0
-@@ -443,6 +445,7 @@ object PlayerSettingsRepository {
-         iosTargetColorspaceHintEnabled = true
-         iosHdrComputePeakEnabled = true
-         iosDebandEnabled = false
+@@ -445,0 +448 @@ object PlayerSettingsRepository {
 +        iosSsimSuperResEnabled = false
-         iosInterpolationEnabled = false
-         iosInterpolationAllMedia = true
-        iosBrightness = 0
-@@ -674,6 +677,7 @@ object PlayerSettingsRepository {
-         iosTargetColorspaceHintEnabled = PlayerSettingsStorage.loadIosTargetColorspaceHintEnabled() ?: true
-         iosHdrComputePeakEnabled = PlayerSettingsStorage.loadIosHdrComputePeakEnabled() ?: true
-         iosDebandEnabled = PlayerSettingsStorage.loadIosDebandEnabled() ?: false
+@@ -676,0 +680 @@ object PlayerSettingsRepository {
 +        iosSsimSuperResEnabled = PlayerSettingsStorage.loadIosSsimSuperResEnabled() ?: false
-        iosInterpolationEnabled = PlayerSettingsStorage.loadIosInterpolationEnabled() ?: false
-         iosInterpolationAllMedia = PlayerSettingsStorage.loadIosInterpolationAllMedia() ?: true
-        iosBrightness = PlayerSettingsStorage.loadIosBrightness() ?: 0
-@@ -1149,7 +1153,7 @@ object PlayerSettingsRepository {
- 
-     fun setAnimePresetIndex(index: Int) {
-         ensureLoaded()
+@@ -1152 +1156 @@ object PlayerSettingsRepository {
 -        val coerced = index.coerceIn(0, 3)
 +        val coerced = index.coerceIn(0, 5)
-         if (animePresetIndex == coerced) return
-         animePresetIndex = coerced
-         publish()
-@@ -1714,6 +1718,13 @@ object PlayerSettingsRepository {
-         PlayerSettingsStorage.saveIosDebandEnabled(enabled)
-     }
- 
+@@ -1716,0 +1721,7 @@ object PlayerSettingsRepository {
 +    fun setIosSsimSuperResEnabled(enabled: Boolean) {
 +        ensureLoaded()
 +        iosSsimSuperResEnabled = enabled
@@ -54,30 +21,9 @@ index c9ea1d5..378358f 100644
 +        PlayerSettingsStorage.saveIosSsimSuperResEnabled(enabled)
 +    }
 +
-     fun setIosInterpolationEnabled(enabled: Boolean) {
-         ensureLoaded()
-         iosInterpolationEnabled = enabled
-@@ -1763,6 +1774,7 @@ object PlayerSettingsRepository {
-         iosSaturation = 0
-         iosGamma = 0
-         iosDebandEnabled = false
+@@ -1765,0 +1777 @@ object PlayerSettingsRepository {
 +        iosSsimSuperResEnabled = false
-         iosInterpolationEnabled = false
-         publish()
-         PlayerSettingsStorage.saveIosBrightness(0)
-@@ -1770,6 +1782,7 @@ object PlayerSettingsRepository {
-         PlayerSettingsStorage.saveIosSaturation(0)
-         PlayerSettingsStorage.saveIosGamma(0)
-         PlayerSettingsStorage.saveIosDebandEnabled(false)
+@@ -1772,0 +1785 @@ object PlayerSettingsRepository {
 +        PlayerSettingsStorage.saveIosSsimSuperResEnabled(false)
-         PlayerSettingsStorage.saveIosInterpolationEnabled(false)
-     }
- 
-@@ -1908,6 +1921,7 @@ object PlayerSettingsRepository {
-             iosTargetColorspaceHintEnabled = iosTargetColorspaceHintEnabled,
-             iosHdrComputePeakEnabled = iosHdrComputePeakEnabled,
-             iosDebandEnabled = iosDebandEnabled,
+@@ -1910,0 +1924 @@ object PlayerSettingsRepository {
 +            iosSsimSuperResEnabled = iosSsimSuperResEnabled,
-             iosInterpolationEnabled = iosInterpolationEnabled,
-            iosInterpolationAllMedia = iosInterpolationAllMedia,
-            iosBrightness = iosBrightness,

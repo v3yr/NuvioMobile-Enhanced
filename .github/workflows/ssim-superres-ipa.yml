@@ -30,7 +30,7 @@ jobs:
         run: |
           for patch in patches/*.patch; do
             echo "Applying $patch"
-            git apply --whitespace=nowarn "$patch"
+            git apply --unidiff-zero --whitespace=nowarn "$patch"
           done
 
       - name: Install FSRCNNX shader
