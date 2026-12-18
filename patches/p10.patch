@@ -1,30 +1,16 @@
 diff --git a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt
-index e564bb2..4432574 100644
+index e564bb2..81a99f5 100644
 --- a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt
 +++ b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt
-@@ -109,7 +109,7 @@ actual fun PlatformPlayerSurface(
-     val latestAnimeContent = rememberUpdatedState(animeContent)
- 
-     val effectiveAnimePreset = when {
+@@ -112 +112 @@ actual fun PlatformPlayerSurface(
 -        playerSettings.animePresetIndex in 1..3 -> playerSettings.animePresetIndex
-+        playerSettings.animePresetIndex in 1..5 -> playerSettings.animePresetIndex
-         playerSettings.androidAnimeUpscaleEnabled || playerSettings.androidAnimeLineSharpenEnabled -> 1
-         else -> 0
-     }
-@@ -125,12 +125,14 @@ actual fun PlatformPlayerSurface(
-         animeContent,
-         appliedAnimePreset,
-         playerSettings.animeAllMedia,
++        playerSettings.animePresetIndex in 1..6 -> playerSettings.animePresetIndex
+@@ -127,0 +128 @@ actual fun PlatformPlayerSurface(
 +        playerSettings.iosSsimSuperResEnabled,
-     ) {
-         val active = appliedAnimePreset > 0 && (animeContent || playerSettings.animeAllMedia)
+@@ -130 +131,2 @@ actual fun PlatformPlayerSurface(
 -        val paths = if (active) IosAnimeShaders.shaderPaths(appliedAnimePreset) else emptyList()
 +        val ssimSuperRes = playerSettings.iosSsimSuperResEnabled
 +        val paths = if (active) IosAnimeShaders.shaderPaths(appliedAnimePreset, ssimSuperRes) else emptyList()
-         bridge.setAnimeShaderPaths(paths)
-         animeChainFlags = if (paths.isNotEmpty()) {
+@@ -133 +135 @@ actual fun PlatformPlayerSurface(
 -            IosAnimeShaders.chainFlags(appliedAnimePreset)
 +            IosAnimeShaders.chainFlags(appliedAnimePreset, ssimSuperRes)
-         } else {
-             null
-         }

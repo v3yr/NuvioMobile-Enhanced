@@ -1,11 +1,13 @@
 diff --git a/composeApp/src/commonMain/composeResources/values/strings_anime_enhancement.xml b/composeApp/src/commonMain/composeResources/values/strings_anime_enhancement.xml
-index f7e32b0..0fc6c4d 100644
+index f7e32b0..c2607f7 100644
 --- a/composeApp/src/commonMain/composeResources/values/strings_anime_enhancement.xml
 +++ b/composeApp/src/commonMain/composeResources/values/strings_anime_enhancement.xml
-@@ -11,0 +12,6 @@
+@@ -11,0 +12,8 @@
 +    <string name="player_anime_preset_fsrcnnx">FSRCNNX x2</string>
 +    <string name="player_anime_preset_fsrcnnx_desc">FSRCNNX_x2_8-0-4-1 upscaler. Heavy on the GPU; adds SSimSuperRes when SSimSuperRes sharpening is on</string>
 +    <string name="player_anime_preset_ssim_only">SSim only</string>
 +    <string name="player_anime_preset_ssim_only_desc">SSimSuperRes sharpening only. Does not use Anime4K</string>
++    <string name="player_anime_preset_overkill">Overkill</string>
++    <string name="player_anime_preset_overkill_desc">Anime4K Mode A+A (HQ) with VL and M shaders, plus line sharpen. Very heavy; may heat the device or drop frames. Uses Fast above 1080p</string>
 +    <string name="player_anime_ssim_superres_title">SSimSuperRes sharpening</string>
 +    <string name="player_anime_ssim_superres_desc">Adds SSimSuperRes detail sharpening to the selected upscaler. Replaces line sharpen so the picture is not sharpened twice</string>

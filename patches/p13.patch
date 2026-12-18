@@ -1,40 +1,18 @@
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PlaybackVideoSettings.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PlaybackVideoSettings.kt
-index b373d52..2b3a564 100644
+index b373d52..277394b 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PlaybackVideoSettings.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PlaybackVideoSettings.kt
-@@ -184,7 +184,7 @@ internal fun PlaybackVideoSettings(
-                 }
-             }
-             val effectiveAnimePresetIndex = when {
+@@ -187 +187 @@ internal fun PlaybackVideoSettings(
 -                settings.animePresetIndex in 1..3 -> settings.animePresetIndex
-+                settings.animePresetIndex in 1..5 -> settings.animePresetIndex
-                 settings.androidAnimeUpscaleEnabled || settings.androidAnimeLineSharpenEnabled -> 1
-                 else -> 0
-             }
-@@ -200,6 +200,8 @@ internal fun PlaybackVideoSettings(
-                                 1 -> Res.string.player_anime_preset_fast
-                                 2 -> Res.string.player_anime_preset_soft
-                                 3 -> Res.string.player_anime_preset_sharp
++                settings.animePresetIndex in 1..6 -> settings.animePresetIndex
+@@ -202,0 +203,3 @@ internal fun PlaybackVideoSettings(
 +                                4 -> Res.string.player_anime_preset_fsrcnnx
 +                                5 -> Res.string.player_anime_preset_ssim_only
-                                 else -> Res.string.player_anime_preset_off
-                             },
-                         ),
-@@ -252,7 +254,7 @@ internal fun PlaybackVideoSettings(
-     if (showAnimePresetDialog) {
-         AnimePresetDialog(
-             selectedIndex = when {
++                                6 -> Res.string.player_anime_preset_overkill
+@@ -255 +258 @@ internal fun PlaybackVideoSettings(
 -                settings.animePresetIndex in 1..3 -> settings.animePresetIndex
-+                settings.animePresetIndex in 1..5 -> settings.animePresetIndex
-                 settings.androidAnimeUpscaleEnabled || settings.androidAnimeLineSharpenEnabled -> 1
-                 else -> 0
-             },
-@@ -383,6 +385,8 @@ private fun AnimePresetDialog(
-         1 to Res.string.player_anime_preset_fast,
-         2 to Res.string.player_anime_preset_soft,
-         3 to Res.string.player_anime_preset_sharp,
++                settings.animePresetIndex in 1..6 -> settings.animePresetIndex
+@@ -385,0 +389,3 @@ private fun AnimePresetDialog(
 +        4 to Res.string.player_anime_preset_fsrcnnx,
 +        5 to Res.string.player_anime_preset_ssim_only,
-     )
- 
-     DialogSurface(
++        6 to Res.string.player_anime_preset_overkill,

@@ -1,5 +1,5 @@
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsRepository.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsRepository.kt
-index c9ea1d5..378358f 100644
+index c9ea1d5..5cf6ec5 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsRepository.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsRepository.kt
 @@ -157,0 +158 @@ data class PlayerSettingsUiState(
@@ -12,7 +12,7 @@ index c9ea1d5..378358f 100644
 +        iosSsimSuperResEnabled = PlayerSettingsStorage.loadIosSsimSuperResEnabled() ?: false
 @@ -1152 +1156 @@ object PlayerSettingsRepository {
 -        val coerced = index.coerceIn(0, 3)
-+        val coerced = index.coerceIn(0, 5)
++        val coerced = index.coerceIn(0, 6)
 @@ -1716,0 +1721,7 @@ object PlayerSettingsRepository {
 +    fun setIosSsimSuperResEnabled(enabled: Boolean) {
 +        ensureLoaded()

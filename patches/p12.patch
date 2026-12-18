@@ -1,13 +1,8 @@
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerModels.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerModels.kt
-index f97e26d..03b2fb2 100644
+index f97e26d..c57b480 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerModels.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerModels.kt
-@@ -207,6 +207,8 @@ enum class AnimeUpscalerPreset {
-     Fast,
-     SoftClear,
-     SharpDetailed,
+@@ -209,0 +210,3 @@ enum class AnimeUpscalerPreset {
 +    Fsrcnnx,
 +    SsimOnly,
- }
- 
- enum class IosToneMappingMode(
++    Overkill,
