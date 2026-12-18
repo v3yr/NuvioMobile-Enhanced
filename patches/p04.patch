@@ -3,13 +3,13 @@ index c9ea1d5..378358f 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsRepository.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsRepository.kt
 @@ -155,6 +155,7 @@ data class PlayerSettingsUiState(
-     val iosTargetColorspaceHintEnabled: Boolean = true
-     val iosHdrComputePeakEnabled: Boolean = true
-     val iosDebandEnabled: Boolean = false
-+    val iosSsimSuperResEnabled: Boolean = false
-     val iosInterpolationEnabled: Boolean = false
-     val iosInterpolationAllMedia: Boolean = true
-     val iosBrightness: Int = 0
+     val iosTargetColorspaceHintEnabled: Boolean = true,
+     val iosHdrComputePeakEnabled: Boolean = true,
+     val iosDebandEnabled: Boolean = false,
++    val iosSsimSuperResEnabled: Boolean = false,
+     val iosInterpolationEnabled: Boolean = false,
+     val iosInterpolationAllMedia: Boolean = true,
+     val iosBrightness: Int = 0,
 @@ -306,6 +307,7 @@ object PlayerSettingsRepository {
      private var iosTargetColorspaceHintEnabled = true
      private var iosHdrComputePeakEnabled = true
@@ -25,15 +25,15 @@ index c9ea1d5..378358f 100644
 +        iosSsimSuperResEnabled = false
          iosInterpolationEnabled = false
          iosInterpolationAllMedia = true
-         iosBrightness = 0
+        iosBrightness = 0
 @@ -674,6 +677,7 @@ object PlayerSettingsRepository {
          iosTargetColorspaceHintEnabled = PlayerSettingsStorage.loadIosTargetColorspaceHintEnabled() ?: true
          iosHdrComputePeakEnabled = PlayerSettingsStorage.loadIosHdrComputePeakEnabled() ?: true
          iosDebandEnabled = PlayerSettingsStorage.loadIosDebandEnabled() ?: false
 +        iosSsimSuperResEnabled = PlayerSettingsStorage.loadIosSsimSuperResEnabled() ?: false
-         iosInterpolationEnabled = PlayerSettingsStorage.loadIosInterpolationEnabled() ?: false
+        iosInterpolationEnabled = PlayerSettingsStorage.loadIosInterpolationEnabled() ?: false
          iosInterpolationAllMedia = PlayerSettingsStorage.loadIosInterpolationAllMedia() ?: true
-         iosBrightness = PlayerSettingsStorage.loadIosBrightness() ?: 0
+        iosBrightness = PlayerSettingsStorage.loadIosBrightness() ?: 0
 @@ -1149,7 +1153,7 @@ object PlayerSettingsRepository {
  
      fun setAnimePresetIndex(index: Int) {
@@ -79,5 +79,5 @@ index c9ea1d5..378358f 100644
              iosDebandEnabled = iosDebandEnabled,
 +            iosSsimSuperResEnabled = iosSsimSuperResEnabled,
              iosInterpolationEnabled = iosInterpolationEnabled,
-             iosInterpolationAllMedia = iosInterpolationAllMedia,
-             iosBrightness = iosBrightness,
+            iosInterpolationAllMedia = iosInterpolationAllMedia,
+            iosBrightness = iosBrightness,
