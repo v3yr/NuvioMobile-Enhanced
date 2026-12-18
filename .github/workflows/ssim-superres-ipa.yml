@@ -26,7 +26,7 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v6
 
-      - name: Apply SSimSuperRes patches
+      - name: Apply enhancement patches
         run: |
           for patch in patches/*.patch; do
             echo "Applying $patch"

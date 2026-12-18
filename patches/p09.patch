@@ -1,5 +1,5 @@
 diff --git a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/IosAnimeShaders.kt b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/IosAnimeShaders.kt
-index 6dc93c9..1101951 100644
+index 6dc93c9..79a3a7b 100644
 --- a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/IosAnimeShaders.kt
 +++ b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/IosAnimeShaders.kt
 @@ -20,0 +21 @@ internal object IosAnimeShaders {
@@ -13,7 +13,7 @@ index 6dc93c9..1101951 100644
 +    private const val FSRCNNX_CONDITION = "//!WHEN OUTPUT.w LUMA.w / 1.300 > OUTPUT.h LUMA.h / 1.300 > *"
 @@ -37 +42 @@ internal object IosAnimeShaders {
 -        if (highResolutionSource && preset > 1) 1 else preset
-+        if (highResolutionSource && preset in setOf(2, 3, 6)) 1 else preset
++        if (highResolutionSource && (preset == 2 || preset == 3 || preset == 6)) 1 else preset
 @@ -39,27 +44,44 @@ internal object IosAnimeShaders {
 -    fun shaderNames(preset: Int): List<String> = when (preset) {
 -        1 -> listOf(
