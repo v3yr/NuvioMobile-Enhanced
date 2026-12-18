@@ -1,0 +1,50 @@
+diff --git a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.ios.kt b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.ios.kt
+index 3befc49..9d70837 100644
+--- a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.ios.kt
++++ b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.ios.kt
+@@ -110,6 +110,7 @@ actual object PlayerSettingsStorage {
+     private const val iosBrightnessKey = "ios_brightness"
+     private const val iosContrastKey = "ios_contrast"
+     private const val iosDebandEnabledKey = "ios_deband_enabled"
++    private const val iosSsimSuperResEnabledKey = "ios_ssim_superres_enabled"
+     private const val iosExtendedDynamicRangeEnabledKey = "ios_extended_dynamic_range_enabled"
+     private const val iosGammaKey = "ios_gamma"
+     private const val iosHardwareDecoderModeKey = "ios_hardware_decoder_mode"
+@@ -235,6 +236,7 @@ actual object PlayerSettingsStorage {
+         iosTargetColorspaceHintEnabledKey,
+         iosHdrComputePeakEnabledKey,
+         iosDebandEnabledKey,
++        iosSsimSuperResEnabledKey,
+         iosInterpolationEnabledKey,
+         iosBrightnessKey,
+         iosContrastKey,
+@@ -1530,6 +1532,13 @@ actual object PlayerSettingsStorage {
+         saveBoolean(iosDebandEnabledKey, enabled)
+     }
+ 
++    actual fun loadIosSsimSuperResEnabled(): Boolean? =
++        loadBoolean(iosSsimSuperResEnabledKey)
++
++    actual fun saveIosSsimSuperResEnabled(enabled: Boolean) {
++        saveBoolean(iosSsimSuperResEnabledKey, enabled)
++    }
++
+     actual fun loadIosInterpolationEnabled(): Boolean? =
+         loadBoolean(iosInterpolationEnabledKey)
+ 
+@@ -1706,6 +1715,7 @@ actual object PlayerSettingsStorage {
+         loadIosTargetColorspaceHintEnabled()?.let { put(iosTargetColorspaceHintEnabledKey, encodeSyncBoolean(it)) }
+         loadIosHdrComputePeakEnabled()?.let { put(iosHdrComputePeakEnabledKey, encodeSyncBoolean(it)) }
+         loadIosDebandEnabled()?.let { put(iosDebandEnabledKey, encodeSyncBoolean(it)) }
++        loadIosSsimSuperResEnabled()?.let { put(iosSsimSuperResEnabledKey, encodeSyncBoolean(it)) }
+         loadIosInterpolationEnabled()?.let { put(iosInterpolationEnabledKey, encodeSyncBoolean(it)) }
+         loadIosBrightness()?.let { put(iosBrightnessKey, encodeSyncInt(it)) }
+         loadIosContrast()?.let { put(iosContrastKey, encodeSyncInt(it)) }
+@@ -1801,6 +1811,7 @@ actual object PlayerSettingsStorage {
+         payload.decodeSyncBoolean(iosTargetColorspaceHintEnabledKey)?.let(::saveIosTargetColorspaceHintEnabled)
+         payload.decodeSyncBoolean(iosHdrComputePeakEnabledKey)?.let(::saveIosHdrComputePeakEnabled)
+         payload.decodeSyncBoolean(iosDebandEnabledKey)?.let(::saveIosDebandEnabled)
++        payload.decodeSyncBoolean(iosSsimSuperResEnabledKey)?.let(::saveIosSsimSuperResEnabled)
+         payload.decodeSyncBoolean(iosInterpolationEnabledKey)?.let(::saveIosInterpolationEnabled)
+         payload.decodeSyncInt(iosBrightnessKey)?.let(::saveIosBrightness)
+         payload.decodeSyncInt(iosContrastKey)?.let(::saveIosContrast)
