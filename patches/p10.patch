@@ -1,7 +1,16 @@
 diff --git a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt
-index e564bb2..2ebf0b7 100644
+index e564bb2..4432574 100644
 --- a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt
 +++ b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt
+@@ -109,7 +109,7 @@ actual fun PlatformPlayerSurface(
+     val latestAnimeContent = rememberUpdatedState(animeContent)
+ 
+     val effectiveAnimePreset = when {
+-        playerSettings.animePresetIndex in 1..3 -> playerSettings.animePresetIndex
++        playerSettings.animePresetIndex in 1..5 -> playerSettings.animePresetIndex
+         playerSettings.androidAnimeUpscaleEnabled || playerSettings.androidAnimeLineSharpenEnabled -> 1
+         else -> 0
+     }
 @@ -125,12 +125,14 @@ actual fun PlatformPlayerSurface(
          animeContent,
          appliedAnimePreset,

@@ -1,18 +1,24 @@
 diff --git a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/IosAnimeShaders.kt b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/IosAnimeShaders.kt
-index 6dc93c9..7ec0920 100644
+index 6dc93c9..06dc5e8 100644
 --- a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/IosAnimeShaders.kt
 +++ b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/IosAnimeShaders.kt
-@@ -25,6 +25,7 @@ internal object IosAnimeShaders {
+@@ -25,7 +25,10 @@ internal object IosAnimeShaders {
      private const val DOWNSCALE_X2_SHADER = "Anime4K_AutoDownscalePre_x2.glsl"
      private const val DOWNSCALE_X4_SHADER = "Anime4K_AutoDownscalePre_x4.glsl"
      private const val FINAL_SHARPEN_SHADER = "Nuvio_Line_Sharpen.glsl"
 +    private const val SSIM_SUPERRES_SHADER = "SSimSuperRes.glsl"
++    private const val FSRCNNX_SHADER = "FSRCNNX_x2_8-0-4-1.glsl"
      private const val UPSCALE_CONDITION = "//!WHEN OUTPUT.w MAIN.w / 1.200 > OUTPUT.h MAIN.h / 1.200 > *"
++    private const val FSRCNNX_CONDITION = "//!WHEN OUTPUT.w LUMA.w / 1.300 > OUTPUT.h LUMA.h / 1.300 > *"
  
      private const val HIGH_RESOLUTION_MIN_HEIGHT = 1081
-@@ -36,44 +37,48 @@ internal object IosAnimeShaders {
+     private const val HIGH_RESOLUTION_MIN_WIDTH = 1921
+@@ -34,46 +37,54 @@ internal object IosAnimeShaders {
+         height >= HIGH_RESOLUTION_MIN_HEIGHT || width >= HIGH_RESOLUTION_MIN_WIDTH
+ 
      fun presetForSource(preset: Int, highResolutionSource: Boolean): Int =
-         if (highResolutionSource && preset > 1) 1 else preset
+-        if (highResolutionSource && preset > 1) 1 else preset
++        if (highResolutionSource && (preset == 2 || preset == 3)) 1 else preset
  
 -    fun shaderNames(preset: Int): List<String> = when (preset) {
 -        1 -> listOf(
@@ -69,8 +75,11 @@ index 6dc93c9..7ec0920 100644
 +                UPSCALE_S_SHADER,
 +                FINAL_SHARPEN_SHADER,
 +            )
++            4 -> listOf(FSRCNNX_SHADER)
++            5 -> listOf(SSIM_SUPERRES_SHADER)
 +            else -> emptyList()
 +        }
++        if (preset == 5) return base
 +        if (!ssimSuperRes || base.isEmpty()) return base
 +        return base.filterNot { it == FINAL_SHARPEN_SHADER } + SSIM_SUPERRES_SHADER
      }
@@ -81,7 +90,8 @@ index 6dc93c9..7ec0920 100644
 -        3 -> true to true
 +    fun chainFlags(preset: Int, ssimSuperRes: Boolean): Pair<Boolean, Boolean> = when (preset) {
 +        1, 3 -> true to true
-+        2 -> true to ssimSuperRes
++        2, 4 -> true to ssimSuperRes
++        5 -> false to true
          else -> false to false
      }
  
@@ -92,3 +102,24 @@ index 6dc93c9..7ec0920 100644
          if (names.isEmpty()) return emptyList()
          return withContext(Dispatchers.Default) {
              val directory = NSTemporaryDirectory().trimEnd('/') + "/anime4k"
+@@ -88,6 +99,8 @@ internal object IosAnimeShaders {
+                     var source = Res.readBytes("$RESOURCE_DIR/$name").decodeToString()
+                     if (name == UPSCALE_S_SHADER || name == UPSCALE_M_SHADER) {
+                         source = withMinimumUpscaleTarget(source)
++                    } else if (name == FSRCNNX_SHADER) {
++                        source = withMinimumFsrcnnxTarget(source)
+                     }
+                     val path = "$directory/$name"
+                     val written = NSString.create(string = source).writeToFile(
+@@ -108,4 +121,11 @@ internal object IosAnimeShaders {
+             "1440 MAIN.w / 1.200 > 2560 MAIN.h / 1.200 > * + 0 >"
+         return source.replace(UPSCALE_CONDITION + "\n", condition + "\n")
+     }
++
++    private fun withMinimumFsrcnnxTarget(source: String): String {
++        val condition = FSRCNNX_CONDITION +
++            " 2560 LUMA.w / 1.200 > 1440 LUMA.h / 1.200 > * +" +
++            " 1440 LUMA.w / 1.200 > 2560 LUMA.h / 1.200 > * + 0 >"
++        return source.replace(FSRCNNX_CONDITION, condition)
++    }
+ }

@@ -1,0 +1,40 @@
+diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PlaybackVideoSettings.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PlaybackVideoSettings.kt
+index b373d52..2b3a564 100644
+--- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PlaybackVideoSettings.kt
++++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PlaybackVideoSettings.kt
+@@ -184,7 +184,7 @@ internal fun PlaybackVideoSettings(
+                 }
+             }
+             val effectiveAnimePresetIndex = when {
+-                settings.animePresetIndex in 1..3 -> settings.animePresetIndex
++                settings.animePresetIndex in 1..5 -> settings.animePresetIndex
+                 settings.androidAnimeUpscaleEnabled || settings.androidAnimeLineSharpenEnabled -> 1
+                 else -> 0
+             }
+@@ -200,6 +200,8 @@ internal fun PlaybackVideoSettings(
+                                 1 -> Res.string.player_anime_preset_fast
+                                 2 -> Res.string.player_anime_preset_soft
+                                 3 -> Res.string.player_anime_preset_sharp
++                                4 -> Res.string.player_anime_preset_fsrcnnx
++                                5 -> Res.string.player_anime_preset_ssim_only
+                                 else -> Res.string.player_anime_preset_off
+                             },
+                         ),
+@@ -252,7 +254,7 @@ internal fun PlaybackVideoSettings(
+     if (showAnimePresetDialog) {
+         AnimePresetDialog(
+             selectedIndex = when {
+-                settings.animePresetIndex in 1..3 -> settings.animePresetIndex
++                settings.animePresetIndex in 1..5 -> settings.animePresetIndex
+                 settings.androidAnimeUpscaleEnabled || settings.androidAnimeLineSharpenEnabled -> 1
+                 else -> 0
+             },
+@@ -383,6 +385,8 @@ private fun AnimePresetDialog(
+         1 to Res.string.player_anime_preset_fast,
+         2 to Res.string.player_anime_preset_soft,
+         3 to Res.string.player_anime_preset_sharp,
++        4 to Res.string.player_anime_preset_fsrcnnx,
++        5 to Res.string.player_anime_preset_ssim_only,
+     )
+ 
+     DialogSurface(
