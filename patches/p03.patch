@@ -1,8 +1,21 @@
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/IosVideoSettingsModal.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/IosVideoSettingsModal.kt
-index 1892d66..a8f03b0 100644
+index 1892d66..eb1750b 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/IosVideoSettingsModal.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/IosVideoSettingsModal.kt
-@@ -46,6 +46,8 @@ import nuvio.composeapp.generated.resources.player_anime_preset_soft_desc
+@@ -37,15 +37,21 @@ import nuvio.composeapp.generated.resources.player_anime_motion_scope_all_media_
+ import nuvio.composeapp.generated.resources.player_anime_motion_title
+ import nuvio.composeapp.generated.resources.player_anime_preset_fast
+ import nuvio.composeapp.generated.resources.player_anime_preset_fast_desc
++import nuvio.composeapp.generated.resources.player_anime_preset_fsrcnnx
++import nuvio.composeapp.generated.resources.player_anime_preset_fsrcnnx_desc
+ import nuvio.composeapp.generated.resources.player_anime_preset_off
+ import nuvio.composeapp.generated.resources.player_anime_preset_off_desc
+ import nuvio.composeapp.generated.resources.player_anime_preset_sharp
+ import nuvio.composeapp.generated.resources.player_anime_preset_sharp_desc
+ import nuvio.composeapp.generated.resources.player_anime_preset_soft
+ import nuvio.composeapp.generated.resources.player_anime_preset_soft_desc
++import nuvio.composeapp.generated.resources.player_anime_preset_ssim_only
++import nuvio.composeapp.generated.resources.player_anime_preset_ssim_only_desc
  import nuvio.composeapp.generated.resources.player_anime_preset_title
  import nuvio.composeapp.generated.resources.player_anime_scope_all_media
  import nuvio.composeapp.generated.resources.player_anime_scope_all_media_desc
@@ -11,7 +24,16 @@ index 1892d66..a8f03b0 100644
  import nuvio.composeapp.generated.resources.player_video_settings_brightness
  import nuvio.composeapp.generated.resources.player_video_settings_contrast
  import nuvio.composeapp.generated.resources.player_video_settings_deband
-@@ -160,6 +162,16 @@ internal fun IosVideoSettingsModal(
+@@ -107,7 +113,7 @@ internal fun IosVideoSettingsModal(
+                 verticalArrangement = Arrangement.spacedBy(14.dp),
+             ) {
+                 val effectivePreset = when {
+-                    settings.animePresetIndex in 1..3 ->
++                    settings.animePresetIndex in 1..5 ->
+                         AnimeUpscalerPreset.entries[settings.animePresetIndex]
+                     settings.androidAnimeUpscaleEnabled || settings.androidAnimeLineSharpenEnabled ->
+                         AnimeUpscalerPreset.Fast
+@@ -160,6 +166,16 @@ internal fun IosVideoSettingsModal(
                      },
                  )
  
@@ -28,3 +50,20 @@ index 1892d66..a8f03b0 100644
                  ToggleRow(
                      title = stringResource(Res.string.player_anime_motion_title),
                      description = stringResource(Res.string.player_anime_motion_desc),
+@@ -374,6 +390,8 @@ private fun AnimeUpscalerPreset.localizedLabel(): String = stringResource(
+         AnimeUpscalerPreset.Fast -> Res.string.player_anime_preset_fast
+         AnimeUpscalerPreset.SoftClear -> Res.string.player_anime_preset_soft
+         AnimeUpscalerPreset.SharpDetailed -> Res.string.player_anime_preset_sharp
++        AnimeUpscalerPreset.Fsrcnnx -> Res.string.player_anime_preset_fsrcnnx
++        AnimeUpscalerPreset.SsimOnly -> Res.string.player_anime_preset_ssim_only
+     },
+ )
+ 
+@@ -384,5 +402,7 @@ private fun AnimeUpscalerPreset.localizedDescription(): String = stringResource(
+         AnimeUpscalerPreset.Fast -> Res.string.player_anime_preset_fast_desc
+         AnimeUpscalerPreset.SoftClear -> Res.string.player_anime_preset_soft_desc
+         AnimeUpscalerPreset.SharpDetailed -> Res.string.player_anime_preset_sharp_desc
++        AnimeUpscalerPreset.Fsrcnnx -> Res.string.player_anime_preset_fsrcnnx_desc
++        AnimeUpscalerPreset.SsimOnly -> Res.string.player_anime_preset_ssim_only_desc
+     },
+ )
