@@ -33,6 +33,12 @@ jobs:
             git apply --whitespace=nowarn "$patch"
           done
 
+      - name: Install FSRCNNX shader
+        run: |
+          shader="composeApp/src/iosMain/composeResources/files/anime4k/FSRCNNX_x2_8-0-4-1.glsl"
+          curl -fsSL "https://github.com/igv/FSRCNN-TensorFlow/releases/download/1.1/FSRCNNX_x2_8-0-4-1.glsl" -o "$shader"
+          echo "e800dbc5c1c95185cc82216c597724533ff5f2880179f256eef600f03e8dc2ae  $shader" | shasum -a 256 -c -
+
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
