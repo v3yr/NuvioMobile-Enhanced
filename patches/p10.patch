@@ -1,0 +1,21 @@
+diff --git a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt
+index e564bb2..2ebf0b7 100644
+--- a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt
++++ b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt
+@@ -125,12 +125,14 @@ actual fun PlatformPlayerSurface(
+         animeContent,
+         appliedAnimePreset,
+         playerSettings.animeAllMedia,
++        playerSettings.iosSsimSuperResEnabled,
+     ) {
+         val active = appliedAnimePreset > 0 && (animeContent || playerSettings.animeAllMedia)
+-        val paths = if (active) IosAnimeShaders.shaderPaths(appliedAnimePreset) else emptyList()
++        val ssimSuperRes = playerSettings.iosSsimSuperResEnabled
++        val paths = if (active) IosAnimeShaders.shaderPaths(appliedAnimePreset, ssimSuperRes) else emptyList()
+         bridge.setAnimeShaderPaths(paths)
+         animeChainFlags = if (paths.isNotEmpty()) {
+-            IosAnimeShaders.chainFlags(appliedAnimePreset)
++            IosAnimeShaders.chainFlags(appliedAnimePreset, ssimSuperRes)
+         } else {
+             null
+         }

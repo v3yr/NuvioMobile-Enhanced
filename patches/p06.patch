@@ -1,0 +1,20 @@
+diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/SettingsConfigTransfer.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/SettingsConfigTransfer.kt
+index a25587d..c7fa19c 100644
+--- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/SettingsConfigTransfer.kt
++++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/SettingsConfigTransfer.kt
+@@ -814,6 +814,7 @@ internal object SettingsConfigTransfer {
+         PlayerSettingsStorage.loadIosTargetColorspaceHintEnabled()?.let { put("ios_target_colorspace_hint_enabled", encodeSyncBoolean(it)) }
+         PlayerSettingsStorage.loadIosHdrComputePeakEnabled()?.let { put("ios_hdr_compute_peak_enabled", encodeSyncBoolean(it)) }
+         PlayerSettingsStorage.loadIosDebandEnabled()?.let { put("ios_deband_enabled", encodeSyncBoolean(it)) }
++        PlayerSettingsStorage.loadIosSsimSuperResEnabled()?.let { put("ios_ssim_superres_enabled", encodeSyncBoolean(it)) }
+         PlayerSettingsStorage.loadIosInterpolationEnabled()?.let { put("ios_interpolation_enabled", encodeSyncBoolean(it)) }
+         PlayerSettingsStorage.loadIosBrightness()?.let { put("ios_brightness", encodeSyncInt(it)) }
+         PlayerSettingsStorage.loadIosContrast()?.let { put("ios_contrast", encodeSyncInt(it)) }
+@@ -952,6 +953,7 @@ internal object SettingsConfigTransfer {
+         payload.decodeSyncBoolean("ios_target_colorspace_hint_enabled")?.let { PlayerSettingsStorage.saveIosTargetColorspaceHintEnabled(it) }
+         payload.decodeSyncBoolean("ios_hdr_compute_peak_enabled")?.let { PlayerSettingsStorage.saveIosHdrComputePeakEnabled(it) }
+         payload.decodeSyncBoolean("ios_deband_enabled")?.let { PlayerSettingsStorage.saveIosDebandEnabled(it) }
++        payload.decodeSyncBoolean("ios_ssim_superres_enabled")?.let { PlayerSettingsStorage.saveIosSsimSuperResEnabled(it) }
+         payload.decodeSyncBoolean("ios_interpolation_enabled")?.let { PlayerSettingsStorage.saveIosInterpolationEnabled(it) }
+         payload.decodeSyncInt("ios_brightness")?.let { PlayerSettingsStorage.saveIosBrightness(it) }
+         payload.decodeSyncInt("ios_contrast")?.let { PlayerSettingsStorage.saveIosContrast(it) }

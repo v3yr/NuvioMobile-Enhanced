@@ -26,10 +26,12 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v6
 
-      - name: Apply SSimSuperRes patch
+      - name: Apply SSimSuperRes patches
         run: |
-          git apply --whitespace=nowarn --exclude='composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.ios.kt' ssim-superres.patch
-          git apply --whitespace=nowarn fix-ios-storage.patch
+          for patch in patches/*.patch; do
+            echo "Applying $patch"
+            git apply --whitespace=nowarn "$patch"
+          done
 
       - name: Set up Java
         uses: actions/setup-java@v5

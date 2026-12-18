@@ -1,0 +1,13 @@
+diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.kt
+index 696e69c..431b2db 100644
+--- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.kt
++++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.kt
+@@ -278,6 +278,8 @@ internal expect object PlayerSettingsStorage {
+     fun saveIosHdrComputePeakEnabled(enabled: Boolean)
+     fun loadIosDebandEnabled(): Boolean?
+     fun saveIosDebandEnabled(enabled: Boolean)
++    fun loadIosSsimSuperResEnabled(): Boolean?
++    fun saveIosSsimSuperResEnabled(enabled: Boolean)
+     fun loadIosInterpolationEnabled(): Boolean?
+     fun saveIosInterpolationEnabled(enabled: Boolean)
+     fun loadIosBrightness(): Int?

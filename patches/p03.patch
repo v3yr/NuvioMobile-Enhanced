@@ -1,0 +1,30 @@
+diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/IosVideoSettingsModal.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/IosVideoSettingsModal.kt
+index 1892d66..a8f03b0 100644
+--- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/IosVideoSettingsModal.kt
++++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/IosVideoSettingsModal.kt
+@@ -46,6 +46,8 @@ import nuvio.composeapp.generated.resources.player_anime_preset_soft_desc
+ import nuvio.composeapp.generated.resources.player_anime_preset_title
+ import nuvio.composeapp.generated.resources.player_anime_scope_all_media
+ import nuvio.composeapp.generated.resources.player_anime_scope_all_media_desc
++import nuvio.composeapp.generated.resources.player_anime_ssim_superres_desc
++import nuvio.composeapp.generated.resources.player_anime_ssim_superres_title
+ import nuvio.composeapp.generated.resources.player_video_settings_brightness
+ import nuvio.composeapp.generated.resources.player_video_settings_contrast
+ import nuvio.composeapp.generated.resources.player_video_settings_deband
+@@ -160,6 +162,16 @@ internal fun IosVideoSettingsModal(
+                     },
+                 )
+ 
++                ToggleRow(
++                    title = stringResource(Res.string.player_anime_ssim_superres_title),
++                    description = stringResource(Res.string.player_anime_ssim_superres_desc),
++                    checked = settings.iosSsimSuperResEnabled,
++                    onCheckedChange = {
++                        PlayerSettingsRepository.setIosSsimSuperResEnabled(it)
++                        onSettingsChanged()
++                    },
++                )
++
+                 ToggleRow(
+                     title = stringResource(Res.string.player_anime_motion_title),
+                     description = stringResource(Res.string.player_anime_motion_desc),
