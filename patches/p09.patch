@@ -9,7 +9,7 @@ index 6dc93c9..1101951 100644
 @@ -27,0 +30,2 @@ internal object IosAnimeShaders {
 +    private const val SSIM_SUPERRES_SHADER = "SSimSuperRes.glsl"
 +    private const val FSRCNNX_SHADER = "FSRCNNX_x2_8-0-4-1.glsl"
-@@ -28,0 +33,2 @@ internal object IosAnimeShaders {
+@@ -28,0 +33 @@ internal object IosAnimeShaders {
 +    private const val FSRCNNX_CONDITION = "//!WHEN OUTPUT.w LUMA.w / 1.300 > OUTPUT.h LUMA.h / 1.300 > *"
 @@ -37 +42 @@ internal object IosAnimeShaders {
 -        if (highResolutionSource && preset > 1) 1 else preset
@@ -100,7 +100,7 @@ index 6dc93c9..1101951 100644
 -        val names = shaderNames(preset)
 +    suspend fun shaderPaths(preset: Int, ssimSuperRes: Boolean): List<String> {
 +        val names = shaderNames(preset, ssimSuperRes)
-@@ -89 +111 @@@ internal object IosAnimeShaders {
+@@ -89 +111 @@ internal object IosAnimeShaders {
 -                    if (name == UPSCALE_S_SHADER || name == UPSCALE_M_SHADER) {
 +                    if (name == UPSCALE_S_SHADER || name == UPSCALE_M_SHADER || name == UPSCALE_VL_SHADER) {
 @@ -90,0 +113,2 @@ internal object IosAnimeShaders {
