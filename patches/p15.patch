@@ -1,0 +1,44 @@
+diff --git a/composeApp/src/commonMain/composeResources/values-b+zh+Hant/strings_anime_enhancement.xml b/composeApp/src/commonMain/composeResources/values-b+zh+Hant/strings_anime_enhancement.xml
+index ba365de..ccff611 100644
+--- a/composeApp/src/commonMain/composeResources/values-b+zh+Hant/strings_anime_enhancement.xml
++++ b/composeApp/src/commonMain/composeResources/values-b+zh+Hant/strings_anime_enhancement.xml
+@@ -17,3 +17,3 @@
+-    <string name="player_anime_motion_desc">插補影格以獲得更流暢的動態</string>
+-    <string name="player_anime_motion_scope_anime_only_desc">僅限動漫與卡通 60 FPS</string>
+-    <string name="player_anime_motion_scope_all_media_desc">所有內容 60 FPS</string>
++    <string name="player_anime_motion_desc">自適應插補影格，最高 120 Hz，獲得更流暢的動態</string>
++    <string name="player_anime_motion_scope_anime_only_desc">僅限動漫與卡通，自適應最高 120 FPS</string>
++    <string name="player_anime_motion_scope_all_media_desc">所有內容自適應最高 120 FPS</string>
+diff --git a/composeApp/src/commonMain/composeResources/values-es/strings_anime_enhancement.xml b/composeApp/src/commonMain/composeResources/values-es/strings_anime_enhancement.xml
+index 0843e28..e6315f0 100644
+--- a/composeApp/src/commonMain/composeResources/values-es/strings_anime_enhancement.xml
++++ b/composeApp/src/commonMain/composeResources/values-es/strings_anime_enhancement.xml
+@@ -17,3 +17,3 @@
+-    <string name="player_anime_motion_desc">Interpola fotogramas para un movimiento más fluido</string>
+-    <string name="player_anime_motion_scope_anime_only_desc">60 FPS solo para anime y caricaturas</string>
+-    <string name="player_anime_motion_scope_all_media_desc">60 FPS para todo el contenido</string>
++    <string name="player_anime_motion_desc">Interpola fotogramas de forma adaptativa hasta 120 Hz para un movimiento más fluido</string>
++    <string name="player_anime_motion_scope_anime_only_desc">Hasta 120 FPS adaptativos solo para anime y caricaturas</string>
++    <string name="player_anime_motion_scope_all_media_desc">Hasta 120 FPS adaptativos para todo el contenido</string>
+diff --git a/composeApp/src/commonMain/composeResources/values-id/strings_anime_enhancement.xml b/composeApp/src/commonMain/composeResources/values-id/strings_anime_enhancement.xml
+index 7fb949d..eb03805 100644
+--- a/composeApp/src/commonMain/composeResources/values-id/strings_anime_enhancement.xml
++++ b/composeApp/src/commonMain/composeResources/values-id/strings_anime_enhancement.xml
+@@ -17,3 +17,3 @@
+-    <string name="player_anime_motion_desc">Menyisipkan frame agar gerakan lebih halus</string>
+-    <string name="player_anime_motion_scope_anime_only_desc">60 FPS hanya untuk anime dan kartun</string>
+-    <string name="player_anime_motion_scope_all_media_desc">60 FPS untuk semua konten</string>
++    <string name="player_anime_motion_desc">Menyisipkan frame secara adaptif hingga 120 Hz agar gerakan lebih halus</string>
++    <string name="player_anime_motion_scope_anime_only_desc">Hingga 120 FPS adaptif hanya untuk anime dan kartun</string>
++    <string name="player_anime_motion_scope_all_media_desc">Hingga 120 FPS adaptif untuk semua konten</string>
+diff --git a/composeApp/src/commonMain/composeResources/values-in/strings_anime_enhancement.xml b/composeApp/src/commonMain/composeResources/values-in/strings_anime_enhancement.xml
+index 7fb949d..eb03805 100644
+--- a/composeApp/src/commonMain/composeResources/values-in/strings_anime_enhancement.xml
++++ b/composeApp/src/commonMain/composeResources/values-in/strings_anime_enhancement.xml
+@@ -17,3 +17,3 @@
+-    <string name="player_anime_motion_desc">Menyisipkan frame agar gerakan lebih halus</string>
+-    <string name="player_anime_motion_scope_anime_only_desc">60 FPS hanya untuk anime dan kartun</string>
+-    <string name="player_anime_motion_scope_all_media_desc">60 FPS untuk semua konten</string>
++    <string name="player_anime_motion_desc">Menyisipkan frame secara adaptif hingga 120 Hz agar gerakan lebih halus</string>
++    <string name="player_anime_motion_scope_anime_only_desc">Hingga 120 FPS adaptif hanya untuk anime dan kartun</string>
++    <string name="player_anime_motion_scope_all_media_desc">Hingga 120 FPS adaptif untuk semua konten</string>
