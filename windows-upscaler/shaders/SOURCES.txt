@@ -1,0 +1,33 @@
+Extra upscaler shaders added to Nuvio (December 2026)
+=====================================================
+
+FSR.glsl
+  AMD FidelityFX Super Resolution 1.0 (EASU + RCAS) port for mpv (MIT).
+  Source: https://github.com/navik677/mpv-upscaler
+
+Anime4K-Ultra_DbL.glsl
+  Anime4K-Ultra by Th-Underscore: FSR upscale + Anime4K line thinning,
+  de-aliasing and deblur (MIT).
+  Source: https://github.com/Th-Underscore/Anime4K-Ultra
+
+ArtCNN_C4F16.glsl
+  ArtCNN C4F16 by Artoriuz / Kacper Michajlow (MIT). Anime/CG CNN luma
+  upscaler, 2x.
+  Source: https://github.com/Artoriuz/ArtCNN (GLSL folder)
+
+CuNNy-4x16-DS.glsl
+  CuNNy 4x16 DS by funnyplanter (LGPL-3.0). Compact CNN luma upscaler
+  with denoise + sharpen, 2x.
+  Source: https://github.com/funatsufumiya/CuNNy
+
+FSRCNNX_x2_56-16-4-1.glsl
+  FSRCNNX High (56 channels) by igv (LGPL-3.0-or-later). Heaviest
+  FSRCNNX luma upscaler, used by Live Action Overkill. All 54 //!WHEN
+  lines are lowered from 1.400 to 1.300 (same as FSRCNNX 16) so it also
+  runs at 1080p -> 1440p (1.33x). Source: igv/FSRCNN-TensorFlow release
+  1.1; upstream asset sha256
+  34cd5d0087ebb6ae5f9bff2578382205457da53baa364d52de8021d6925b7fd6
+
+Existing shaders in this folder: Anime4K (bloc97, MIT), FSRCNNX (igv,
+LGPL-3.0), KrigBilateral / SSimSuperRes / SSimDownscaler (Shiandow/igv,
+LGPL-3.0), FilmGrainRemoval.glsl.
