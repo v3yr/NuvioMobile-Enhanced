@@ -1,20 +1,30 @@
 diff --git a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.ios.kt b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.ios.kt
-index 3befc49..9d70837 100644
+index 3befc49..851984f 100644
 --- a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.ios.kt
-+++ b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.ios.kt
-@@ -112,0 +113 @@ actual object PlayerSettingsStorage {
-+    private const val iosSsimSuperResEnabledKey = "ios_ssim_superres_enabled"
-@@ -237,0 +239 @@ actual object PlayerSettingsStorage {
-+        iosSsimSuperResEnabledKey,
-@@ -1532,0 +1535,7 @@ actual object PlayerSettingsStorage {
-+    actual fun loadIosSsimSuperResEnabled(): Boolean? =
-+        loadBoolean(iosSsimSuperResEnabledKey)
-+
-+    actual fun saveIosSsimSuperResEnabled(enabled: Boolean) {
-+        saveBoolean(iosSsimSuperResEnabledKey, enabled)
-+    }
-+
-@@ -1708,0 +1718 @@ actual object PlayerSettingsStorage {
-+        loadIosSsimSuperResEnabled()?.let { put(iosSsimSuperResEnabledKey, encodeSyncBoolean(it)) }
-@@ -1803,0 +1814 @@ actual object PlayerSettingsStorage {
-+        payload.decodeSyncBoolean(iosSsimSuperResEnabledKey)?.let(::saveIosSsimSuperResEnabled)
++++ b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player^Y\”Ù][™ÜÔİÜ˜YÙKš[ÜËšİLLL‹
+ÌLLÈXİX[Øš™Xİ^Y\”Ù][™ÜÔİÜ˜YÙHÂŠÈš]˜]HÛÛœİ˜[[ÜÔÜÚ[Tİ\\”™\Ñ[˜X›YÙ^HHš[Ü×ÜÜÚ[WÜİ\\œ™\×Ù[˜X›Y‚LLŒË
+ÌLHXİX[Øš™Xİ^Y\”Ù][™ÜÔİÜ˜YÙHÂŠÈš]˜]HÛÛœİ˜[[ÜÓİ]]™\ÛÛ][Û’Ù^HHš[Ü×Ûİ]]Ü™\ÛÛ][Ûˆ‚LŒ
+ÌŒÌHXİX[Øš™Xİ^Y\”Ù][™ÜÔİÜ˜YÙHÂŠÈ[ÜÓİ]]™\ÛÛ][Û’Ù^KLŒÍË
+ÌHXİX[Øš™Xİ^Y\”Ù][™ÜÔİÜ˜YÙHÂŠÈ[ÜÔÜÚ[Tİ\\”™\Ñ[˜X›YÙ^KLMK
+ÌMÍÈXİX[Øš™Xİ^Y\”Ù][™ÜÔİÜ˜YÙHÂŠÈXİX[[ˆØY[ÜÓİ]]™\ÛÛ][ÛŠ
+Nˆİš[™ÏÈBŠÈ”Õ\Ù\‘Y˜][Ëœİ[™\™\Ù\‘Y˜][Ëœİš[™Ñ›Ü’Ù^J›Ùš[TØÛÜYÙ^K›ÙŠ[ÜÓİ]]™\ÛÛ][Û’Ù^JJBŠÂŠÈXİX[[ˆØ]™R[ÜÓİ]]™\ÛÛ][ÛŠ™\ÛÛ][Ûˆİš[™ÊHÂŠÈ”Õ\Ù\‘Y˜][Ëœİ[™\™\Ù\‘Y˜][ËœÙ]Øš™Xİ
+™\ÛÛ][Û‹›Ü’Ù^HH›Ùš[TØÛÜYÙ^K›ÙŠ[ÜÓİ]]™\ÛÛ][Û’Ù^JJBŠÈBŠÂLMLÌ‹
+ÌMMÈXİX[Øš™Xİ^Y\”Ù][™ÜÔİÜ˜YÙHÂŠÈXİX[[ˆØY[ÜÔÜÚ[Tİ\\”™\Ñ[˜X›Y
+
+Nˆ›ÛÛX[ÈBŠÈØY›ÛÛX[Š[ÜÔÜÚ[Tİ\\”™\Ñ[˜X›YÙ^JBŠÂŠÈXİX[[ˆØ]™R[ÜÔÜÚ[Tİ\\”™\Ñ[˜X›Y
+[˜X›Yˆ›ÛÛX[ŠHÂŠÈØ]™P›ÛÛX[Š[ÜÔÜÚ[Tİ\\”™\Ñ[˜X›YÙ^K[˜X›Y
+BŠÈBŠÂLMNK
+ÌMÌNXİX[Øš™Xİ^Y\”Ù][™ÜÔİÜ˜YÙHÂŠÈØY[ÜÓİ]]™\ÛÛ][ÛŠ
+OË›]È]
+[ÜÓİ]]™\ÛÛ][Û’Ù^K[˜ÛÙTŞ[˜Ôİš[™Ê]
+JHBLMÌ
+ÌMÌXİX[Øš™Xİ^Y\”Ù][™ÜÔİÜ˜YÙHÂŠÈØY[ÜÔÜÚ[Tİ\\”™\Ñ[˜X›Y
+
+OË›]È]
+[ÜÔÜÚ[Tİ\\”™\Ñ[˜X›YÙ^K[˜ÛÙTŞ[˜Ğ›ÛÛX[Š]
+JHBLMÎM
+ÌNMHXİX[Øš™Xİ^Y\”Ù][™ÜÔİÜ˜YÙHÂŠÈ^[ØY™XÛÙTŞ[˜Ôİš[™Ê[ÜÓİ]]™\ÛÛ][Û’Ù^JOË›]
+œØ]™R[ÜÓİ]]™\ÛÛ][ÛŠBLNË
+ÌNHXİX[Øš™Xİ^Y\”Ù][™ÜÔİÜ˜YÙHÂŠÈ^[ØY™XÛÙTŞ[˜Ğ›ÛÛX[Š[ÜÔÜÚ[Tİ\\”™\Ñ[˜X›YÙ^JOË›]
+œØ]™R[ÜÔÜÚ[Tİ\\”™\Ñ[˜X›Y
+B

@@ -1,19 +1,37 @@
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsRepository.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsRepository.kt
-index c9ea1d5..ec08850 100644
+index c9ea1d5..d82a893 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsRepository.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsRepository.kt
-@@ -157,0 +158 @@ data class PlayerSettingsUiState(
+@@ -148,0 +149 @@ data class PlayerSettingsUiState(
++    val iosOutputResolution: IosOutputResolution = IosOutputResolution.Auto,
+@@ -157,0 +159 @@ data class PlayerSettingsUiState(
 +    val iosSsimSuperResEnabled: Boolean = false,
-@@ -308,0 +310 @@ object PlayerSettingsRepository {
+@@ -299,0 +302 @@ object PlayerSettingsRepository {
++    private var iosOutputResolution = IosOutputResolution.Auto
+@@ -308,0 +312 @@ object PlayerSettingsRepository {
 +    private var iosSsimSuperResEnabled = false
-@@ -445,0 +448 @@ object PlayerSettingsRepository {
+@@ -436,0 +441 @@ object PlayerSettingsRepository {
++        iosOutputResolution = IosOutputResolution.Auto
+@@ -445,0 +451 @@ object PlayerSettingsRepository {
 +        iosSsimSuperResEnabled = false
-@@ -676,0 +680 @@ object PlayerSettingsRepository {
+@@ -659,0 +666,3 @@ object PlayerSettingsRepository {
++        iosOutputResolution = PlayerSettingsStorage.loadIosOutputResolution()
++            ?.let { runCatching { IosOutputResolution.valueOf(it) }.getOrNull() }
++            ?: IosOutputResolution.Auto
+@@ -676,0 +686 @@ object PlayerSettingsRepository {
 +        iosSsimSuperResEnabled = PlayerSettingsStorage.loadIosSsimSuperResEnabled() ?: false
-@@ -1152 +1156 @@ object PlayerSettingsRepository {
+@@ -1152 +1162 @@ object PlayerSettingsRepository {
 -        val coerced = index.coerceIn(0, 3)
 +        val coerced = index.coerceIn(0, 8)
-@@ -1716,0 +1721,7 @@ object PlayerSettingsRepository {
+@@ -1647,0 +1658,7 @@ object PlayerSettingsRepository {
++    fun setIosOutputResolution(resolution: IosOutputResolution) {
++        ensureLoaded()
++        iosOutputResolution = resolution
++        publish()
++        PlayerSettingsStorage.saveIosOutputResolution(resolution.name)
++    }
++
+@@ -1716,0 +1734,7 @@ object PlayerSettingsRepository {
 +    fun setIosSsimSuperResEnabled(enabled: Boolean) {
 +        ensureLoaded()
 +        iosSsimSuperResEnabled = enabled
@@ -21,9 +39,11 @@ index c9ea1d5..ec08850 100644
 +        PlayerSettingsStorage.saveIosSsimSuperResEnabled(enabled)
 +    }
 +
-@@ -1765,0 +1777 @@ object PlayerSettingsRepository {
+@@ -1765,0 +1790 @@ object PlayerSettingsRepository {
 +        iosSsimSuperResEnabled = false
-@@ -1772,0 +1785 @@ object PlayerSettingsRepository {
+@@ -1772,0 +1798 @@ object PlayerSettingsRepository {
 +        PlayerSettingsStorage.saveIosSsimSuperResEnabled(false)
-@@ -1910,0 +1924 @@ object PlayerSettingsRepository {
+@@ -1901,0 +1928 @@ object PlayerSettingsRepository {
++            iosOutputResolution = iosOutputResolution,
+@@ -1910,0 +1938 @@ object PlayerSettingsRepository {
 +            iosSsimSuperResEnabled = iosSsimSuperResEnabled,

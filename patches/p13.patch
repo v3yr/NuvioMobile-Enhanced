@@ -1,20 +1,47 @@
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PlaybackVideoSettings.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PlaybackVideoSettings.kt
-index b373d52..9d20f54 100644
+index b373d52..9ec3114 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PlaybackVideoSettings.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/PlaybackVideoSettings.kt
-@@ -187 +187 @@ internal fun PlaybackVideoSettings(
+@@ -20,0 +21 @@ import com.nuvio.app.features.player.IosHardwareDecoderMode
++import com.nuvio.app.features.player.IosOutputResolution
+@@ -41,0 +43 @@ internal fun PlaybackVideoSettings(
++    var showIosOutputResolutionDialog by remember { mutableStateOf(false) }
+@@ -154,0 +157,7 @@ internal fun PlaybackVideoSettings(
++                    SettingsNavigationRow(
++                        title = stringResource(Res.string.player_video_settings_output_resolution),
++                        description = settings.iosOutputResolution.label,
++                        isTablet = isTablet,
++                        onClick = { showIosOutputResolutionDialog = true },
++                    )
++                    SettingsGroupDivider(isTablet = isTablet)
+@@ -187 +196 @@ internal fun PlaybackVideoSettings(
 -                settings.animePresetIndex in 1..3 -> settings.animePresetIndex
 +                settings.animePresetIndex in 1..8 -> settings.animePresetIndex
-@@ -202,0 +203,5 @@ internal fun PlaybackVideoSettings(
+@@ -202,0 +212,5 @@ internal fun PlaybackVideoSettings(
 +                                4 -> Res.string.player_anime_preset_fsrcnnx
 +                                5 -> Res.string.player_anime_preset_ssim_only
 +                                6 -> Res.string.player_anime_preset_overkill
 +                                7 -> Res.string.player_anime_preset_fsr
 +                                8 -> Res.string.player_anime_preset_ai_upscale
-@@ -255 +260 @@ internal fun PlaybackVideoSettings(
+@@ -255 +269 @@ internal fun PlaybackVideoSettings(
 -                settings.animePresetIndex in 1..3 -> settings.animePresetIndex
 +                settings.animePresetIndex in 1..8 -> settings.animePresetIndex
-@@ -385,0 +391,5 @@ private fun AnimePresetDialog(
+@@ -309,0 +324,14 @@ internal fun PlaybackVideoSettings(
++    if (showIosOutputResolutionDialog) {
++        SettingsChoiceDialog(
++            title = stringResource(Res.string.player_video_settings_output_resolution),
++            options = IosOutputResolution.entries,
++            selected = settings.iosOutputResolution,
++            label = { it.label },
++            onSelect = {
++                PlayerSettingsRepository.setIosOutputResolution(it)
++                showIosOutputResolutionDialog = false
++            },
++            onDismiss = { showIosOutputResolutionDialog = false },
++        )
++    }
++
+@@ -385,0 +414,5 @@ private fun AnimePresetDialog(
 +        4 to Res.string.player_anime_preset_fsrcnnx,
 +        5 to Res.string.player_anime_preset_ssim_only,
 +        6 to Res.string.player_anime_preset_overkill,
