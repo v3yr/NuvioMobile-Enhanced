@@ -1,0 +1,62 @@
+diff --git a/iosApp/iosApp/Player/MPVPlayerBridge.swift b/iosApp/iosApp/Player/MPVPlayerBridge.swift
+index f4ee9f8..efcf46e 100644
+--- a/iosApp/iosApp/Player/MPVPlayerBridge.swift
++++ b/iosApp/iosApp/Player/MPVPlayerBridge.swift
+@@ -130 +130,2 @@ final class MPVPlayerBridgeImpl: NSObject, NuvioPlayerBridge {
+-        gamma: Int32
++        gamma: Int32,
++        outputResolutionCap: Int32
+@@ -145 +146,2 @@ final class MPVPlayerBridgeImpl: NSObject, NuvioPlayerBridge {
+-            gamma: Int(gamma)
++            gamma: Int(gamma),
++            outputResolutionCap: Int(outputResolutionCap)
+@@ -390,0 +393 @@ final class MPVPlayerViewController: UIViewController {
++    private var outputResolutionMaxShortSide = 0
+@@ -493,0 +497 @@ final class MPVPlayerViewController: UIViewController {
++        let outputResolutionCap: Int
+@@ -655,2 +659,2 @@ final class MPVPlayerViewController: UIViewController {
+-                message: "Drawable size \(Int(requested.width))x\(Int(requested.height)) below the view's " +
+-                    "\(Int(preferred.width))x\(Int(preferred.height)); keeping the native size"
++                message: "Drawable size \(Int(requested.width))x\(Int(requested.height)) below the preferred " +
++                    "\(Int(preferred.width))x\(Int(preferred.height)); keeping the preferred size"
+@@ -699 +703,2 @@ final class MPVPlayerViewController: UIViewController {
+-                gamma: settings.gamma
++                gamma: settings.gamma,
++                outputResolutionCap: settings.outputResolutionCap
+@@ -885,0 +891,11 @@ final class MPVPlayerViewController: UIViewController {
++    private func cappedDrawableSize(_ nativeSize: CGSize) -> CGSize {
++        let cap = outputResolutionMaxShortSide
++        guard cap > 0 else { return nativeSize }
++        let shortSide = min(nativeSize.width, nativeSize.height)
++        guard shortSide > CGFloat(cap) else { return nativeSize }
++        let factor = CGFloat(cap) / shortSide
++        let width = max(2, ((nativeSize.width * factor) / 2).rounded(.toNearestOrAwayFromZero) * 2)
++        let height = max(2, ((nativeSize.height * factor) / 2).rounded(.toNearestOrAwayFromZero) * 2)
++        return CGSize(width: width, height: height)
++    }
++
+@@ -891 +907 @@ final class MPVPlayerViewController: UIViewController {
+-        let drawableSize = CGSize(
++        let nativeDrawableSize = CGSize(
+@@ -894,0 +911 @@ final class MPVPlayerViewController: UIViewController {
++        let drawableSize = cappedDrawableSize(nativeDrawableSize)
+@@ -1697 +1714,2 @@ final class MPVPlayerViewController: UIViewController {
+-                gamma: settings.gamma
++                gamma: settings.gamma,
++                outputResolutionCap: settings.outputResolutionCap
+@@ -1760 +1778,2 @@ final class MPVPlayerViewController: UIViewController {
+-        gamma: Int
++        gamma: Int,
++        outputResolutionCap: Int
+@@ -1775 +1794,2 @@ final class MPVPlayerViewController: UIViewController {
+-            gamma: gamma
++            gamma: gamma,
++            outputResolutionCap: outputResolutionCap
+@@ -1777,0 +1798,7 @@ final class MPVPlayerViewController: UIViewController {
++        let resolutionCap = max(0, outputResolutionCap)
++        if outputResolutionMaxShortSide != resolutionCap {
++            outputResolutionMaxShortSide = resolutionCap
++            if isViewLoaded {
++                layoutPlayerSurfaces()
++            }
++        }
