@@ -1,8 +1,8 @@
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerModels.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerModels.kt
-index f97e26d..255d1b0 100644
+index f97e26d..6e5804e 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerModels.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerModels.kt
-@@ -204,0 +205,10 @@ enum class IosVideoOutputPreset(
+@@ -204,0 +205,11 @@ enum class IosVideoOutputPreset(
 +enum class IosOutputResolution(
 +    val label: String,
 +    val maxShortSide: Int,
@@ -10,10 +10,11 @@ index f97e26d..255d1b0 100644
 +    Auto("Auto (native)", 0),
 +    P720("720p", 720),
 +    P1080("1080p", 1080),
-+    P1440("1440p", 1440),
++    P440("1440p", 1440),
++    P2160("4K (2160p)", 2160),
 +}
 +
-@@ -209,0 +220,5 @@ enum class AnimeUpscalerPreset {
+@@ -209,0 +221,5 @@ enum class AnimeUpscalerPreset {
 +    Fsrcnnx,
 +    SsimOnly,
 +    Overkill,
