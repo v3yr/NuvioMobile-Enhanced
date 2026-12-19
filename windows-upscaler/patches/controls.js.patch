@@ -1,0 +1,205 @@
+diff --git a/composeApp/src/desktopMain/resources/player-ui/controls.js b/composeApp/src/desktopMain/resources/player-ui/controls.js
+index 9a26b95..5e2612a 100644
+--- a/composeApp/src/desktopMain/resources/player-ui/controls.js
++++ b/composeApp/src/desktopMain/resources/player-ui/controls.js
+@@ -94,6 +94,10 @@ const subtitleModal = document.getElementById("subtitleModal");
+ const speedModal = document.getElementById("speedModal");
+ const speedOptionList = document.getElementById("speedOptionList");
+ const speedPanelTitle = document.getElementById("speedPanelTitle");
++const upscalerModal = document.getElementById("upscalerModal");
++const upscalerOptionList = document.getElementById("upscalerOptionList");
++const upscalerPanelTitle = document.getElementById("upscalerPanelTitle");
++const upscalerLabel = document.getElementById("upscalerLabel");
+ const audioPanelTitle = document.getElementById("audioPanelTitle");
+ const audioTrackList = document.getElementById("audioTrackList");
+ const subtitleTrackList = document.getElementById("subtitleTrackList");
+@@ -1066,6 +1070,7 @@ const modalByName = {
+   audio: audioModal,
+   subtitles: subtitleModal,
+   speed: speedModal,
++  upscaler: upscalerModal,
+   sources: sourceModal,
+   episodes: episodesModal,
+   chapters: chaptersModal,
+@@ -1159,6 +1164,7 @@ const openPlayerModal = modal => {
+     setModalVisibility(modalElement, modalElement === targetModal);
+   });
+   renderChrome();
++  if (modal === "upscaler") revealSelectedUpscalerRow();
+ };
+ 
+ const onEpisodesModalClosed = () => {
+@@ -1204,6 +1210,154 @@ const speedOptions = [
+   { value: 2.0, label: "2x" },
+ ];
+ 
++const upscalerProfiles = [
++  { id: "anime4k_a_hq", label: "Anime4K HQ - Mode A (anime, recommended)", shortLabel: "HQ" },
++  { id: "anime4k_aa_hq", label: "Anime4K Max - Mode A+A (anime)", shortLabel: "Max" },
++  { id: "anime4k_b_hq", label: "Anime4K Soft - Mode B (720p, soft lines)", shortLabel: "Soft" },
++  { id: "anime4k_c_hq", label: "Anime4K Denoise - Mode C (noisy sources)", shortLabel: "Denoise" },
++  { id: "anime4k_a_fast", label: "Anime4K Fast - Mode A (light)", shortLabel: "Fast" },
++  { id: "liveaction_hq", label: "Live Action HQ - FSRCNNX + SSIM (movies and shows)", shortLabel: "Live HQ" },
++  { id: "liveaction_overkill", label: "Live Action Overkill - FSRCNNX 56 + SSIM (max quality, movies)", shortLabel: "Overkill" },
++  { id: "liveaction_fast", label: "Live Action Fast - FSRCNNX 8x0 + SSIM", shortLabel: "Live Fast" },
++  { id: "amd_fsr", label: "AMD FSR - FSR 1.0 EASU + RCAS (fast, all video)", shortLabel: "FSR" },
++  { id: "anime4k_ultra", label: "Anime4K Ultra - FSR + line thinning (anime)", shortLabel: "Ultra" },
++  { id: "artcnn_hq", label: "ArtCNN HQ - C4F16 + SSIM (anime)", shortLabel: "ArtCNN" },
++  { id: "cunny_hq", label: "CuNNy HQ - 4x16 DS + SSIM (anime, CG)", shortLabel: "CuNNy" },
++];
++let upscalerState = { enabled: true, profile: "anime4k_a_hq", grain: false };
++
++const upscalerProfileShortLabel = profileId => {
++  const match = upscalerProfiles.find(profile => profile.id === profileId);
++  return match ? match.shortLabel : "HQ";
++};
++
++const syncUpscalerLabel = () => {
++  if (!upscalerLabel) return;
++  if (upscalerState.enabled && upscalerState.grain) {
++    upscalerLabel.textContent = `Upscale: ${upscalerProfileShortLabel(upscalerState.profile)} + Grain`;
++  } else if (upscalerState.enabled) {
++    upscalerLabel.textContent = `Upscale: ${upscalerProfileShortLabel(upscalerState.profile)}`;
++  } else if (upscalerState.grain) {
++    upscalerLabel.textContent = "Upscale: Grain only";
++  } else {
++    upscalerLabel.textContent = "Upscale: Off";
++  }
++};
++
++const sendUpscalerState = () => {
++  const payload = {
++    type: "upscaler",
++    value: upscalerState.enabled ? 1 : 0,
++    profile: upscalerState.profile,
++    grain: upscalerState.grain ? 1 : 0,
++  };
++  const bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.player;
++  if (bridge) {
++    bridge.postMessage(payload);
++    return;
++  }
++  const webViewBridge = window.chrome && window.chrome.webview;
++  if (webViewBridge) webViewBridge.postMessage(payload);
++};
++
++const revealSelectedUpscalerRow = () => {
++  if (!upscalerOptionList) return;
++  window.requestAnimationFrame(() => {
++    if (activeModal !== "upscaler") return;
++    const selectedRow = upscalerOptionList.querySelector(".track-row.selected");
++    if (!selectedRow) return;
++    const listRect = upscalerOptionList.getBoundingClientRect();
++    const rowRect = selectedRow.getBoundingClientRect();
++    if (rowRect.bottom > listRect.bottom) {
++      upscalerOptionList.scrollTop += rowRect.bottom - listRect.bottom;
++    } else if (rowRect.top < listRect.top) {
++      upscalerOptionList.scrollTop -= listRect.top - rowRect.top;
++    }
++  });
++};
++
++const renderUpscalerModal = () => {
++  if (!upscalerOptionList) return;
++  // Rebuilding the list resets its scroll position; keep the view where it was
++  // so picking a profile near the bottom does not jump back to the top.
++  const previousScrollTop = upscalerOptionList.scrollTop;
++  upscalerOptionList.textContent = "";
++  if (upscalerPanelTitle) upscalerPanelTitle.textContent = "Video Upscaler";
++
++  const toggleRow = document.createElement("button");
++  toggleRow.type = "button";
++  toggleRow.className = `track-row${upscalerState.enabled ? " selected" : ""}`;
++  toggleRow.addEventListener("click", event => {
++    event.stopPropagation();
++    upscalerState = { ...upscalerState, enabled: !upscalerState.enabled };
++    sendUpscalerState();
++    syncUpscalerLabel();
++    renderUpscalerModal();
++    showPlayerToast(`Video upscaler: ${upscalerState.enabled ? "On" : "Off"}`);
++  });
++  const toggleLabel = document.createElement("span");
++  toggleLabel.className = "track-label";
++  toggleLabel.textContent = `Upscaler: ${upscalerState.enabled ? "On" : "Off"}`;
++  toggleRow.appendChild(toggleLabel);
++  if (upscalerState.enabled) toggleRow.appendChild(buildCheckIcon());
++  upscalerOptionList.appendChild(toggleRow);
++
++  const grainRow = document.createElement("button");
++  grainRow.type = "button";
++  grainRow.className = `track-row${upscalerState.grain ? " selected" : ""}`;
++  grainRow.addEventListener("click", event => {
++    event.stopPropagation();
++    upscalerState = { ...upscalerState, grain: !upscalerState.grain };
++    sendUpscalerState();
++    syncUpscalerLabel();
++    renderUpscalerModal();
++    showPlayerToast(`Film grain removal: ${upscalerState.grain ? "On" : "Off"}`);
++  });
++  const grainLabelElement = document.createElement("span");
++  grainLabelElement.className = "track-label";
++  grainLabelElement.textContent = `Film grain removal: ${upscalerState.grain ? "On" : "Off"}`;
++  grainRow.appendChild(grainLabelElement);
++  if (upscalerState.grain) grainRow.appendChild(buildCheckIcon());
++  upscalerOptionList.appendChild(grainRow);
++
++  upscalerProfiles.forEach(profile => {
++    const isSelected = upscalerState.enabled && upscalerState.profile === profile.id;
++    const row = document.createElement("button");
++    row.type = "button";
++    row.className = `track-row${isSelected ? " selected" : ""}`;
++    row.addEventListener("click", event => {
++      event.stopPropagation();
++      upscalerState = { ...upscalerState, enabled: true, profile: profile.id };
++      sendUpscalerState();
++      syncUpscalerLabel();
++      renderUpscalerModal();
++      showPlayerToast(`Video upscaler: ${profile.shortLabel}`);
++    });
++    const labelElement = document.createElement("span");
++    labelElement.className = "track-label";
++    labelElement.textContent = profile.label;
++    row.appendChild(labelElement);
++    if (isSelected) row.appendChild(buildCheckIcon());
++    upscalerOptionList.appendChild(row);
++  });
++  upscalerOptionList.scrollTop = previousScrollTop;
++};
++
++window.nuvioSetUpscaler = next => {
++  if (!next || typeof next !== "object") return;
++  const requestedProfile = typeof next.profile === "string" ? next.profile : "anime4k_a_hq";
++  upscalerState = {
++    enabled: next.enabled !== false,
++    profile: upscalerProfiles.some(profile => profile.id === requestedProfile)
++      ? requestedProfile
++      : "anime4k_a_hq",
++    grain: next.grain === true || next.grain === 1,
++  };
++  syncUpscalerLabel();
++  if (activeModal === "upscaler") renderUpscalerModal();
++};
++syncUpscalerLabel();
++
+ const renderSpeedOptionList = () => {
+   if (!speedOptionList) return;
+   speedOptionList.textContent = "";
+@@ -2497,6 +2651,7 @@ const renderActiveModal = (modalOpened = false) => {
+   if (activeModal === "audio") renderAudioTrackList();
+   if (activeModal === "subtitles") renderSubtitleModal();
+   if (activeModal === "speed") renderSpeedOptionList();
++  if (activeModal === "upscaler") renderUpscalerModal();
+   if (activeModal === "sources") renderSourceModal(modalOpened);
+   if (activeModal === "episodes") renderEpisodesModal(modalOpened);
+   if (activeModal === "chapters") renderChaptersModal(modalOpened);
+@@ -3276,6 +3431,10 @@ document.querySelectorAll("[data-command]").forEach(button => {
+       openPlayerModal("speed");
+       return;
+     }
++    if (command === "upscaler") {
++      openPlayerModal("upscaler");
++      return;
++    }
+     if (command === "sources") {
+       sourceFilterId = "";
+       openPlayerModal("sources");
