@@ -1,20 +1,25 @@
 diff --git a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/IosAnimeShaders.kt b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/IosAnimeShaders.kt
-index 6dc93c9..79a3a7b 100644
+index 6dc93c9..cd22587 100644
 --- a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/IosAnimeShaders.kt
 +++ b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/IosAnimeShaders.kt
 @@ -20,0 +21 @@ internal object IosAnimeShaders {
 +    private const val RESTORE_VL_SHADER = "Anime4K_Restore_CNN_VL.glsl"
 @@ -24,0 +26 @@ internal object IosAnimeShaders {
 +    private const val UPSCALE_VL_SHADER = "Anime4K_Upscale_CNN_x2_VL.glsl"
-@@ -27,0 +30,2 @@ internal object IosAnimeShaders {
+@@ -27,0 +30,4 @@ internal object IosAnimeShaders {
 +    private const val SSIM_SUPERRES_SHADER = "SSimSuperRes.glsl"
 +    private const val FSRCNNX_SHADER = "FSRCNNX_x2_8-0-4-1.glsl"
-@@ -28,0 +33 @@ internal object IosAnimeShaders {
++    private const val FSR_SHADER = "FSR.glsl"
++    private const val AI_UPSCALE_PRESET = 8
+@@ -28,0 +35,4 @@ internal object IosAnimeShaders {
++    private const val PC_UPSCALE_CONDITION = "//!WHEN OUTPUT.w MAIN.w / 0.900 > OUTPUT.h MAIN.h / 0.900 > *"
++    private const val PC_DOWNSCALE_CONDITION = "OUTPUT.w NATIVE.w / 1.2 > OUTPUT.h NATIVE.h / 1.2 >"
++    private const val PC_DOWNSCALE_CONDITION_TARGET = "OUTPUT.w NATIVE.w / 0.9 > OUTPUT.h NATIVE.h / 0.9 >"
 +    private const val FSRCNNX_CONDITION = "//!WHEN OUTPUT.w LUMA.w / 1.300 > OUTPUT.h LUMA.h / 1.300 > *"
-@@ -37 +42 @@ internal object IosAnimeShaders {
+@@ -37 +47 @@ internal object IosAnimeShaders {
 -        if (highResolutionSource && preset > 1) 1 else preset
 +        if (highResolutionSource && (preset == 2 || preset == 3 || preset == 6)) 1 else preset
-@@ -39,27 +44,44 @@ internal object IosAnimeShaders {
+@@ -39,27 +49,54 @@ internal object IosAnimeShaders {
 -    fun shaderNames(preset: Int): List<String> = when (preset) {
 -        1 -> listOf(
 -            RESTORE_S_SHADER,
@@ -82,31 +87,54 @@ index 6dc93c9..79a3a7b 100644
 +                UPSCALE_M_SHADER,
 +                FINAL_SHARPEN_SHADER,
 +            )
++            7 -> listOf(FSR_SHADER)
++            8 -> listOf(
++                CLAMP_SHADER,
++                RESTORE_M_SHADER,
++                UPSCALE_M_SHADER,
++                RESTORE_S_SHADER,
++                DOWNSCALE_X2_SHADER,
++                DOWNSCALE_X4_SHADER,
++                UPSCALE_S_SHADER,
++            )
 +            else -> return emptyList()
 +        }
 +        if (!ssimSuperRes) return base
 +        return base.filterNot { it == FINAL_SHARPEN_SHADER } + SSIM_SUPERRES_SHADER
-@@ -68,4 +90,4 @@ internal object IosAnimeShaders {
+@@ -68,4 +105,4 @@ internal object IosAnimeShaders {
 -    fun chainFlags(preset: Int): Pair<Boolean, Boolean> = when (preset) {
 -        1 -> true to true
 -        2 -> true to false
 -        3 -> true to true
 +    fun chainFlags(preset: Int, ssimSuperRes: Boolean): Pair<Boolean, Boolean> = when (preset) {
 +        1, 3, 6 -> true to true
-+        2, 4 -> true to ssimSuperRes
++        2, 4, 7, 8 -> true to ssimSuperRes
 +        5 -> false to true
-@@ -75,2 +97,2 @@ internal object IosAnimeShaders {
+@@ -75,2 +112,2 @@ internal object IosAnimeShaders {
 -    suspend fun shaderPaths(preset: Int): List<String> {
 -        val names = shaderNames(preset)
 +    suspend fun shaderPaths(preset: Int, ssimSuperRes: Boolean): List<String> {
 +        val names = shaderNames(preset, ssimSuperRes)
-@@ -89 +111 @@ internal object IosAnimeShaders {
+@@ -79 +116,2 @@ internal object IosAnimeShaders {
+-            val directory = NSTemporaryDirectory().trimEnd('/') + "/anime4k"
++            val subdirectory = if (preset == AI_UPSCALE_PRESET) "/anime4k/pc" else "/anime4k"
++            val directory = NSTemporaryDirectory().trimEnd('/') + subdirectory
+@@ -89 +127,3 @@ internal object IosAnimeShaders {
 -                    if (name == UPSCALE_S_SHADER || name == UPSCALE_M_SHADER) {
-+                    if (name == UPSCALE_S_SHADER || name == UPSCALE_M_SHADER || name == UPSCALE_VL_SHADER) {
-@@ -90,0 +113,2 @@ internal object IosAnimeShaders {
++                    if (preset == AI_UPSCALE_PRESET) {
++                        source = withPcAnime4kConditions(name, source)
++                    } else if (name == UPSCALE_S_SHADER || name == UPSCALE_M_SHADER || name == UPSCALE_VL_SHADER) {
+@@ -90,0 +131,2 @@ internal object IosAnimeShaders {
 +                    } else if (name == FSRCNNX_SHADER) {
 +                        source = withMinimumFsrcnnxTarget(source)
-@@ -110,0 +135,7 @@ internal object IosAnimeShaders {
+@@ -104,0 +147,6 @@ internal object IosAnimeShaders {
++    private fun withPcAnime4kConditions(name: String, source: String): String = when (name) {
++        UPSCALE_M_SHADER, UPSCALE_S_SHADER -> source.replace(UPSCALE_CONDITION, PC_UPSCALE_CONDITION)
++        DOWNSCALE_X2_SHADER -> source.replace(PC_DOWNSCALE_CONDITION, PC_DOWNSCALE_CONDITION_TARGET)
++        else -> source
++    }
++
+@@ -110,0 +159,7 @@ internal object IosAnimeShaders {
 +
 +    private fun withMinimumFsrcnnxTarget(source: String): String {
 +        val condition = FSRCNNX_CONDITION +
