@@ -37,6 +37,7 @@ jobs:
         run: |
           shader_dir="composeApp/src/iosMain/composeResources/files/anime4k"
           curl -fsSL "https://github.com/igv/FSRCNN-TensorFlow/releases/download/1.1/FSRCNNX_x2_8-0-4-1.glsl" -o "$shader_dir/FSRCNNX_x2_8-0-4-1.glsl"
+          curl -fsSL "https://raw.githubusercontent.com/NuvioMedia/NuvioDesktop/fd3f1300809e1ebbd32c40a9a3f1ff91b69ffb39/composeApp/src/desktopMain/resources/fsr/FSR.glsl" -o "$shader_dir/FSR.glsl"
           curl -fsSL "https://github.com/bloc97/Anime4K/releases/download/v4.0.1/Anime4K_v4.0.zip" -o /tmp/Anime4K_v4.0.zip
           unzip -p /tmp/Anime4K_v4.0.zip Anime4K_Restore_CNN_VL.glsl > "$shader_dir/Anime4K_Restore_CNN_VL.glsl"
           unzip -p /tmp/Anime4K_v4.0.zip Anime4K_Upscale_CNN_x2_VL.glsl > "$shader_dir/Anime4K_Upscale_CNN_x2_VL.glsl"
@@ -44,6 +45,7 @@ jobs:
             echo "e800dbc5c1c95185cc82216c597724533ff5f2880179f256eef600f03e8dc2ae  $shader_dir/FSRCNNX_x2_8-0-4-1.glsl"
             echo "35036722733305cd4d4e57660b883bbe2569ba2914033c254327107d7b77e35e  $shader_dir/Anime4K_Restore_CNN_VL.glsl"
             echo "5638fe31c37c151a3443fea3451a3ef91af073f4dbb9615f6c0d1e29db11493d  $shader_dir/Anime4K_Upscale_CNN_x2_VL.glsl"
+            echo "5d2a44bac974c3aa578c90a600e9233b71c104f7ce69f3ea420f003368f75eb9  $shader_dir/FSR.glsl"
           } | shasum -a 256 -c -
 
       - name: Set up Java
