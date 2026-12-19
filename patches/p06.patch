@@ -1,8 +1,12 @@
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/SettingsConfigTransfer.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/SettingsConfigTransfer.kt
-index a25587d..c7fa19c 100644
+index a25587d..09e9acb 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/SettingsConfigTransfer.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/settings/SettingsConfigTransfer.kt
-@@ -816,0 +817 @@ internal object SettingsConfigTransfer {
+@@ -807,0 +808 @@ internal object SettingsConfigTransfer {
++        PlayerSettingsStorage.loadIosOutputResolution()?.let { put("ios_output_resolution", encodeSyncString(it)) }
+@@ -816,0 +818 @@ internal object SettingsConfigTransfer {
 +        PlayerSettingsStorage.loadIosSsimSuperResEnabled()?.let { put("ios_ssim_superres_enabled", encodeSyncBoolean(it)) }
-@@ -954,0 +956 @@ internal object SettingsConfigTransfer {
+@@ -945,0 +948 @@ internal object SettingsConfigTransfer {
++        payload.decodeSyncString("ios_output_resolution")?.let { PlayerSettingsStorage.saveIosOutputResolution(it) }
+@@ -954,0 +958 @@ internal object SettingsConfigTransfer {
 +        payload.decodeSyncBoolean("ios_ssim_superres_enabled")?.let { PlayerSettingsStorage.saveIosSsimSuperResEnabled(it) }

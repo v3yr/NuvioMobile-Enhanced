@@ -1,12 +1,24 @@
 diff --git a/composeApp/src/androidMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.android.kt b/composeApp/src/androidMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.android.kt
-index 1c38fd8..d680fc9 100644
+index 1c38fd8..c80677c 100644
 --- a/composeApp/src/androidMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.android.kt
 +++ b/composeApp/src/androidMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.android.kt
 @@ -118,0 +119 @@ actual object PlayerSettingsStorage {
 +    private const val iosSsimSuperResEnabledKey = "ios_ssim_superres_enabled"
-@@ -251,0 +253 @@ actual object PlayerSettingsStorage {
+@@ -129,0 +131 @@ actual object PlayerSettingsStorage {
++    private const val iosOutputResolutionKey = "ios_output_resolution"
+@@ -242,0 +245 @@ actual object PlayerSettingsStorage {
++        iosOutputResolutionKey,
+@@ -251,0 +255 @@ actual object PlayerSettingsStorage {
 +        iosSsimSuperResEnabledKey,
-@@ -2179,0 +2182,7 @@ actual object PlayerSettingsStorage {
+@@ -2096,0 +2101,7 @@ actual object PlayerSettingsStorage {
++    actual fun loadIosOutputResolution(): String? =
++        preferences?.getString(ProfileScopedKey.of(iosOutputResolutionKey), null)
++
++    actual fun saveIosOutputResolution(resolution: String) {
++        preferences?.edit()?.putString(ProfileScopedKey.of(iosOutputResolutionKey), resolution)?.apply()
++    }
++
+@@ -2179,0 +2191,7 @@ actual object PlayerSettingsStorage {
 +    actual fun loadIosSsimSuperResEnabled(): Boolean? =
 +        loadIosBoolean(iosSsimSuperResEnabledKey, false)
 +
@@ -14,7 +26,11 @@ index 1c38fd8..d680fc9 100644
 +        saveIosBoolean(iosSsimSuperResEnabledKey, enabled)
 +    }
 +
-@@ -2339,0 +2349 @@ actual object PlayerSettingsStorage {
+@@ -2330,0 +2349 @@ actual object PlayerSettingsStorage {
++        loadIosOutputResolution()?.let { put(iosOutputResolutionKey, encodeSyncString(it)) }
+@@ -2339,0 +2359 @@ actual object PlayerSettingsStorage {
 +        loadIosSsimSuperResEnabled()?.let { put(iosSsimSuperResEnabledKey, encodeSyncBoolean(it)) }
-@@ -2436,0 +2447 @@ actual object PlayerSettingsStorage {
+@@ -2427,0 +2448 @@ actual object PlayerSettingsStorage {
++        payload.decodeSyncString(iosOutputResolutionKey)?.let(::saveIosOutputResolution)
+@@ -2436,0 +2458 @@ actual object PlayerSettingsStorage {
 +        payload.decodeSyncBoolean(iosSsimSuperResEnabledKey)?.let(::saveIosSsimSuperResEnabled)

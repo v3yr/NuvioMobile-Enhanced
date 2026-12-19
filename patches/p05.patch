@@ -1,7 +1,10 @@
 diff --git a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.kt b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.kt
-index 696e69c..431b2db 100644
+index 696e69c..5f3ec47 100644
 --- a/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.kt
 +++ b/composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/PlayerSettingsStorage.kt
-@@ -280,0 +281,2 @@ internal expect object PlayerSettingsStorage {
+@@ -262,0 +263,2 @@ internal expect object PlayerSettingsStorage {
++    fun loadIosOutputResolution(): String?
++    fun saveIosOutputResolution(resolution: String)
+@@ -280,0 +283,2 @@ internal expect object PlayerSettingsStorage {
 +    fun loadIosSsimSuperResEnabled(): Boolean?
 +    fun saveIosSsimSuperResEnabled(enabled: Boolean)

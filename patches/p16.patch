@@ -1,0 +1,6 @@
+diff --git a/composeApp/src/commonMain/composeResources/values/strings.xml b/composeApp/src/commonMain/composeResources/values/strings.xml
+index 58d5551..2cf05e7 100644
+--- a/composeApp/src/commonMain/composeResources/values/strings.xml
++++ b/composeApp/src/commonMain/composeResources/values/strings.xml
+@@ -2526,0 +2527 @@
++    <string name="player_video_settings_output_resolution">Output resolution</string>

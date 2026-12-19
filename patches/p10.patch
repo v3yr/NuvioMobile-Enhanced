@@ -1,5 +1,5 @@
 diff --git a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt
-index e564bb2..66b10bd 100644
+index e564bb2..c2674df 100644
 --- a/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt
 +++ b/composeApp/src/iosMain/kotlin/com/nuvio/app/features/player/PlayerEngine.ios.kt
 @@ -112 +112 @@ actual fun PlatformPlayerSurface(
@@ -14,3 +14,9 @@ index e564bb2..66b10bd 100644
 @@ -133 +135 @@ actual fun PlatformPlayerSurface(
 -            IosAnimeShaders.chainFlags(appliedAnimePreset)
 +            IosAnimeShaders.chainFlags(appliedAnimePreset, ssimSuperRes)
+@@ -737 +739,2 @@ private fun NuvioPlayerBridge.applyIosVideoOutputSettings(
+-            "extendedDynamicRange=${settings.iosExtendedDynamicRangeEnabled} audioOutput=${settings.iosAudioOutputMode.mpvValue}",
++            "extendedDynamicRange=${settings.iosExtendedDynamicRangeEnabled} audioOutput=${settings.iosAudioOutputMode.mpvValue} " +
++            "outputResolution=${settings.iosOutputResolution.label}",
+@@ -753,0 +757 @@ private fun NuvioPlayerBridge.applyIosVideoOutputSettings(
++        outputResolutionCap = settings.iosOutputResolution.maxShortSide,
