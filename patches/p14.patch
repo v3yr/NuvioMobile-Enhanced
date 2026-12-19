@@ -1,0 +1,91 @@
+diff --git a/iosApp/iosApp/Player/MPVPlayerBridge.swift b/iosApp/iosApp/Player/MPVPlayerBridge.swift
+index 19560c4..f4ee9f8 100644
+--- a/iosApp/iosApp/Player/MPVPlayerBridge.swift
++++ b/iosApp/iosApp/Player/MPVPlayerBridge.swift
+@@ -5,0 +6 @@ import Metal
++import QuartzCore
+@@ -9,0 +11,4 @@ import ComposeApp
++private final class MotionDisplayLinkTarget: NSObject {
++    @objc func tick(_ link: CADisplayLink) {}
++}
++
+@@ -513,0 +519,3 @@ final class MPVPlayerViewController: UIViewController {
++    private let motionDisplayLinkTarget = MotionDisplayLinkTarget()
++    private var motionDisplayLink: CADisplayLink?
++    private var motionDisplayFps: Int = 0
+@@ -726,0 +735,3 @@ final class MPVPlayerViewController: UIViewController {
++        if motionInterpolation {
++            applyMotionInterpolation()
++        }
+@@ -945,0 +957 @@ final class MPVPlayerViewController: UIViewController {
++            let targetFps = motionTargetFramesPerSecond()
+@@ -948,0 +961 @@ final class MPVPlayerViewController: UIViewController {
++            setSetupOption("display-fps-override", String(format: "%.3f", Double(targetFps)))
+@@ -964,0 +978,3 @@ final class MPVPlayerViewController: UIViewController {
++        if motionInterpolation {
++            applyMotionInterpolation()
++        }
+@@ -1076,0 +1093 @@ final class MPVPlayerViewController: UIViewController {
++        stopMotionDisplayLink()
+@@ -1133,0 +1151,3 @@ final class MPVPlayerViewController: UIViewController {
++        if motionInterpolation {
++            applyMotionInterpolation()
++        }
+@@ -1756,0 +1777 @@ final class MPVPlayerViewController: UIViewController {
++        motionInterpolation = interpolation
+@@ -1767 +1788 @@ final class MPVPlayerViewController: UIViewController {
+-        setStringProperty("interpolation", interpolation ? "yes" : "no")
++        applyMotionInterpolation()
+@@ -1794,0 +1816,31 @@ final class MPVPlayerViewController: UIViewController {
++    private func motionTargetFramesPerSecond() -> Int {
++        let screen = view.window?.screen ?? UIScreen.main
++        let maxFramesPerSecond = Int(screen.maximumFramesPerSecond)
++        let lowPowerModeCap = ProcessInfo.processInfo.isLowPowerModeEnabled ? 60 : 120
++        return max(1, min(120, min(maxFramesPerSecond, lowPowerModeCap)))
++    }
++
++    private func startOrUpdateMotionDisplayLink(targetFps: Int) {
++        if motionDisplayLink == nil {
++            let link = CADisplayLink(
++                target: motionDisplayLinkTarget,
++                selector: #selector(MotionDisplayLinkTarget.tick(_:))
++            )
++            link.add(to: .main, forMode: .common)
++            motionDisplayLink = link
++        }
++        let rate = Float(targetFps)
++        motionDisplayLink?.preferredFrameRateRange = CAFrameRateRange(
++            minimum: rate,
++            maximum: rate,
++            preferred: rate
++        )
++        motionDisplayFps = targetFps
++    }
++
++    private func stopMotionDisplayLink() {
++        motionDisplayLink?.invalidate()
++        motionDisplayLink = nil
++        motionDisplayFps = 0
++    }
++
+@@ -1795,0 +1848,3 @@ final class MPVPlayerViewController: UIViewController {
++        if !motionInterpolation {
++            stopMotionDisplayLink()
++        }
+@@ -1797,0 +1853,3 @@ final class MPVPlayerViewController: UIViewController {
++            let targetFps = motionTargetFramesPerSecond()
++            let screenMaxFps = Int((view.window?.screen ?? UIScreen.main).maximumFramesPerSecond)
++            let targetChanged = motionDisplayLink == nil || motionDisplayFps != targetFps
+@@ -1803,0 +1862,8 @@ final class MPVPlayerViewController: UIViewController {
++            checkError(mpv_set_property_string(mpv, "display-fps-override", String(format: "%.3f", Double(targetFps))))
++            startOrUpdateMotionDisplayLink(targetFps: targetFps)
++            if targetChanged {
++                InAppLogBridge.shared.info(
++                    tag: "MPV/iOS",
++                    message: "Motion interpolation target \(targetFps) Hz (display max \(screenMaxFps) Hz)"
++                )
++            }
+@@ -1805,0 +1872 @@ final class MPVPlayerViewController: UIViewController {
++            checkError(mpv_set_property_string(mpv, "display-fps-override", "0"))
+@@ -2186,0 +2254 @@ final class MPVPlayerViewController: UIViewController {
++        stopMotionDisplayLink()
