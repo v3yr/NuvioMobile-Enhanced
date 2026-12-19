@@ -11,7 +11,7 @@ index f97e26d..255d1b0 100644
 +    P720("720p", 720),
 +    P1080("1080p", 1080),
 +    P1440("1440p", 1440),
-+ }
++}
 +
 @@ -209,0 +220,5 @@ enum class AnimeUpscalerPreset {
 +    Fsrcnnx,
