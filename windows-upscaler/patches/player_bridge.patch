@@ -1,0 +1,307 @@
+diff --git a/composeApp/src/desktopMain/native/windows/player_bridge.cpp b/composeApp/src/desktopMain/native/windows/player_bridge.cpp
+index 153ddf9..9fbdad5 100644
+--- a/composeApp/src/desktopMain/native/windows/player_bridge.cpp
++++ b/composeApp/src/desktopMain/native/windows/player_bridge.cpp
+@@ -21,6 +21,7 @@
+ #include <cstdio>
+ #include <cwctype>
+ #include <deque>
++#include <fstream>
+ #include <functional>
+ #include <memory>
+ #include <mutex>
+@@ -521,6 +522,185 @@ std::string mpvShaderCacheDirectory() {
+     }
+ }
+ 
++std::wstring nuvioRoamingDirectory() {
++    PWSTR roamingAppData = nullptr;
++    HRESULT result = SHGetKnownFolderPath(FOLDERID_RoamingAppData, KF_FLAG_CREATE, nullptr, &roamingAppData);
++    if (FAILED(result) || !roamingAppData) {
++        if (roamingAppData) CoTaskMemFree(roamingAppData);
++        throw std::runtime_error("Failed to resolve Nuvio roaming data directory");
++    }
++    std::wstring directory(roamingAppData);
++    CoTaskMemFree(roamingAppData);
++    directory += L"\\Nuvio";
++    SHCreateDirectoryExW(nullptr, directory.c_str(), nullptr);
++    return directory;
++}
++
++// Video upscaler state: GLSL shaders loaded into libmpv.
++// Shared by every player window in this process and persisted in
++// %APPDATA%\\Nuvio\\nuvio_upscaler.properties. Defaults are tuned for the
++// RX 9070 XT (Anime4K Mode A HQ on, the recommended 1080p anime profile).
++const char *const kDefaultUpscalerProfile = "anime4k_a_hq";
++
++bool isKnownUpscalerProfile(const std::string &profile) {
++    return profile == "anime4k_a_hq" || profile == "anime4k_aa_hq" ||
++        profile == "anime4k_b_hq" || profile == "anime4k_c_hq" ||
++        profile == "anime4k_a_fast" || profile == "liveaction_hq" ||
++        profile == "liveaction_fast" || profile == "amd_fsr" ||
++        profile == "anime4k_ultra" || profile == "artcnn_hq" ||
++        profile == "cunny_hq" || profile == "liveaction_overkill";
++}
++
++const std::vector<std::string> &upscalerShaderFiles(const std::string &profile) {
++    static const std::vector<std::string> modeAHigh = {
++        "Anime4K_Clamp_Highlights.glsl",
++        "Anime4K_Restore_CNN_VL.glsl",
++        "Anime4K_Upscale_CNN_x2_VL.glsl",
++        "Anime4K_AutoDownscalePre_x2.glsl",
++        "Anime4K_AutoDownscalePre_x4.glsl",
++        "Anime4K_Upscale_CNN_x2_M.glsl",
++    };
++    static const std::vector<std::string> modeAAMax = {
++        "Anime4K_Clamp_Highlights.glsl",
++        "Anime4K_Restore_CNN_VL.glsl",
++        "Anime4K_Upscale_CNN_x2_VL.glsl",
++        "Anime4K_Restore_CNN_M.glsl",
++        "Anime4K_AutoDownscalePre_x2.glsl",
++        "Anime4K_AutoDownscalePre_x4.glsl",
++        "Anime4K_Upscale_CNN_x2_M.glsl",
++    };
++    static const std::vector<std::string> modeBHigh = {
++        "Anime4K_Clamp_Highlights.glsl",
++        "Anime4K_Restore_CNN_Soft_VL.glsl",
++        "Anime4K_Upscale_CNN_x2_VL.glsl",
++        "Anime4K_AutoDownscalePre_x2.glsl",
++        "Anime4K_AutoDownscalePre_x4.glsl",
++        "Anime4K_Upscale_CNN_x2_M.glsl",
++    };
++    static const std::vector<std::string> modeCHigh = {
++        "Anime4K_Clamp_Highlights.glsl",
++        "Anime4K_Upscale_Denoise_CNN_x2_VL.glsl",
++        "Anime4K_AutoDownscalePre_x2.glsl",
++        "Anime4K_AutoDownscalePre_x4.glsl",
++        "Anime4K_Upscale_CNN_x2_M.glsl",
++    };
++    static const std::vector<std::string> modeAFast = {
++        "Anime4K_Clamp_Highlights.glsl",
++        "Anime4K_Restore_CNN_M.glsl",
++        "Anime4K_Upscale_CNN_x2_M.glsl",
++        "Anime4K_AutoDownscalePre_x2.glsl",
++        "Anime4K_AutoDownscalePre_x4.glsl",
++        "Anime4K_Upscale_CNN_x2_S.glsl",
++    };
++    // Live action: FSRCNNX general-purpose CNN upscaler, KrigBilateral chroma,
++    // SSimSuperRes sharpening/anti-ringing, SSimDownscaler for downscaling.
++    static const std::vector<std::string> liveActionHigh = {
++        "FSRCNNX_x2_16-0-4-1.glsl",
++        "KrigBilateral.glsl",
++        "SSimSuperRes.glsl",
++        "SSimDownscaler.glsl",
++    };
++    static const std::vector<std::string> liveActionFast = {
++        "FSRCNNX_x2_8-0-4-1.glsl",
++        "KrigBilateral.glsl",
++        "SSimSuperRes.glsl",
++    };
++    // Live action Overkill: heaviest FSRCNNX (56 channels) for maximum detail
++    // on movies, with KrigBilateral chroma, SSimSuperRes sharpening and
++    // SSimDownscaler, like the iOS Overkill preset.
++    static const std::vector<std::string> liveActionOverkill = {
++        "FSRCNNX_x2_56-16-4-1.glsl",
++        "KrigBilateral.glsl",
++        "SSimSuperRes.glsl",
++        "SSimDownscaler.glsl",
++    };
++    // AMD FSR 1.0: EASU edge-adaptive upscale + RCAS contrast-adaptive sharpen.
++    // General purpose, light on the GPU, no trained model.
++    static const std::vector<std::string> amdFsr = {
++        "KrigBilateral.glsl",
++        "FSR.glsl",
++    };
++    // Anime4K Ultra: FSR upscale plus line thinning, de-aliasing and deblur.
++    // Built for anime; preserves grain and fine texture, lighter than Anime4K VL.
++    static const std::vector<std::string> anime4kUltra = {
++        "KrigBilateral.glsl",
++        "Anime4K-Ultra_DbL.glsl",
++    };
++    // ArtCNN C4F16: lightweight anime CNN luma upscaler, with SSIM sharpening
++    // and SSIM downscaling after the 2x pass.
++    static const std::vector<std::string> artcnnHigh = {
++        "ArtCNN_C4F16.glsl",
++        "KrigBilateral.glsl",
++        "SSimSuperRes.glsl",
++        "SSimDownscaler.glsl",
++    };
++    // CuNNy 4x16 DS: compact CNN luma upscaler trained to denoise and sharpen.
++    static const std::vector<std::string> cunnyHigh = {
++        "CuNNy-4x16-DS.glsl",
++        "KrigBilateral.glsl",
++        "SSimSuperRes.glsl",
++        "SSimDownscaler.glsl",
++    };
++    if (profile == "anime4k_aa_hq") return modeAAMax;
++    if (profile == "anime4k_b_hq") return modeBHigh;
++    if (profile == "anime4k_c_hq") return modeCHigh;
++    if (profile == "anime4k_a_fast") return modeAFast;
++    if (profile == "liveaction_hq") return liveActionHigh;
++    if (profile == "liveaction_overkill") return liveActionOverkill;
++    if (profile == "liveaction_fast") return liveActionFast;
++    if (profile == "amd_fsr") return amdFsr;
++    if (profile == "anime4k_ultra") return anime4kUltra;
++    if (profile == "artcnn_hq") return artcnnHigh;
++    if (profile == "cunny_hq") return cunnyHigh;
++    return modeAHigh;
++}
++
++std::mutex upscalerStateMutex;
++bool upscalerStateLoaded = false;
++bool upscalerEnabled = true;
++bool upscalerGrain = false;
++std::string upscalerProfile = kDefaultUpscalerProfile;
++
++void ensureUpscalerStateLoadedLocked() {
++    if (upscalerStateLoaded) return;
++    upscalerStateLoaded = true;
++    try {
++        std::ifstream input(nuvioRoamingDirectory() + L"\\nuvio_upscaler.properties");
++        if (!input) return;
++        std::string line;
++        while (std::getline(input, line)) {
++            if (!line.empty() && line.back() == '\r') line.pop_back();
++            if (line.rfind("enabled=", 0) == 0) {
++                std::string value = line.substr(8);
++                upscalerEnabled = !(value == "false" || value == "0");
++            } else if (line.rfind("profile=", 0) == 0) {
++                std::string value = line.substr(8);
++                if (isKnownUpscalerProfile(value)) upscalerProfile = value;
++            } else if (line.rfind("grain=", 0) == 0) {
++                std::string value = line.substr(6);
++                upscalerGrain = !(value == "false" || value == "0");
++            }
++        }
++    } catch (...) {
++    }
++}
++
++void saveUpscalerStateLocked() {
++    try {
++        std::ofstream output(
++            nuvioRoamingDirectory() + L"\\nuvio_upscaler.properties",
++            std::ios::binary | std::ios::trunc
++        );
++        if (!output) return;
++        output << "#Nuvio desktop preferences\r\n";
++        output << "#Video upscaler (GLSL shaders)\r\n";
++        output << "enabled=" << (upscalerEnabled ? "true" : "false") << "\r\n";
++        output << "profile=" << upscalerProfile << "\r\n";
++        output << "grain=" << (upscalerGrain ? "true" : "false") << "\r\n";
++    } catch (...) {
++    }
++}
++
+ bool unifiedMemoryGpu() {
+     static const bool unified = []() {
+         ComPtr<ID3D11Device> device;
+@@ -1923,6 +2103,8 @@ private:
+                 throw std::runtime_error(std::string("mpv_initialize failed: ") + api.errorText(initResult));
+             }
+ 
++            applyUpscalerLocked();
++
+             audioErrorSeen = false;
+             std::vector<const char *> loadCommand = {"loadfile", sourceUrl.c_str()};
+             std::string loadOptions;
+@@ -2046,6 +2228,30 @@ private:
+             controlsWebReady.store(true);
+             flushPendingControlsJsonIfReady();
+             syncControls();
++            sendUpscalerStateToWebView();
++            return;
++        }
++        if (type == "upscaler") {
++            std::string requestedProfile = extractJsonString(messageJson, L"profile");
++            bool requestedGrain = extractJsonNumber(messageJson, L"grain", 0.0) >= 0.5;
++            {
++                std::lock_guard<std::mutex> stateLock(upscalerStateMutex);
++                ensureUpscalerStateLoadedLocked();
++                upscalerEnabled = value >= 0.5;
++                upscalerGrain = requestedGrain;
++                if (isKnownUpscalerProfile(requestedProfile)) {
++                    upscalerProfile = requestedProfile;
++                }
++                saveUpscalerStateLocked();
++            }
++            {
++                std::lock_guard<std::mutex> lock(mpvMutex);
++                applyUpscalerLocked();
++            }
++            return;
++        }
++        if (type == "upscalerQuery") {
++            sendUpscalerStateToWebView();
+             return;
+         }
+         if (type == "selectSubtitleTrack") {
+@@ -2152,6 +2358,68 @@ private:
+         return "";
+     }
+ 
++    void applyUpscalerLocked() {
++        if (!mpv) return;
++        MpvApi &api = mpvApi();
++        const char *clearCommand[] = {"change-list", "glsl-shaders", "clr", "", nullptr};
++        (void)api.command(mpv, clearCommand);
++        bool enabled = false;
++        bool grain = false;
++        std::string profile = kDefaultUpscalerProfile;
++        {
++            std::lock_guard<std::mutex> stateLock(upscalerStateMutex);
++            ensureUpscalerStateLoadedLocked();
++            enabled = upscalerEnabled;
++            grain = upscalerGrain;
++            profile = upscalerProfile;
++        }
++        if (!enabled && !grain) return;
++        std::wstring shaderDirectory;
++        try {
++            shaderDirectory = nuvioRoamingDirectory() + L"\\shaders\\";
++        } catch (...) {
++            return;
++        }
++        auto appendShader = [&](const std::string &fileName) {
++            std::wstring widePath = shaderDirectory + toWide(fileName);
++            if (GetFileAttributesW(widePath.c_str()) == INVALID_FILE_ATTRIBUTES) return;
++            std::string path = toUtf8(widePath);
++            const char *appendCommand[] = {"change-list", "glsl-shaders", "append", path.c_str(), nullptr};
++            (void)api.command(mpv, appendCommand);
++        };
++        // Film grain removal runs first on the source planes, so it works with
++        // every preset and also on its own when the upscaler is off.
++        if (grain) {
++            appendShader("FilmGrainRemoval.glsl");
++        }
++        if (!enabled) return;
++        for (const std::string &fileName : upscalerShaderFiles(profile)) {
++            appendShader(fileName);
++        }
++    }
++
++    void sendUpscalerStateToWebView() {
++        if (!webView) return;
++        bool enabled = true;
++        bool grain = false;
++        std::string profile = kDefaultUpscalerProfile;
++        {
++            std::lock_guard<std::mutex> stateLock(upscalerStateMutex);
++            ensureUpscalerStateLoadedLocked();
++            enabled = upscalerEnabled;
++            grain = upscalerGrain;
++            profile = upscalerProfile;
++        }
++        std::ostringstream script;
++        script << "window.nuvioSetUpscaler && window.nuvioSetUpscaler({enabled:"
++               << (enabled ? "true" : "false")
++               << ",profile:\"" << profile << "\""
++               << ",grain:" << (grain ? "true" : "false")
++               << "})";
++        std::wstring wideScript = toWide(script.str());
++        webView->ExecuteScript(wideScript.c_str(), nullptr);
++    }
++
+     void updateRtxVideoFilter() {
+         if (!rtxHdr) return;
+         std::string gamma = stringProperty("video-params/gamma", "");
